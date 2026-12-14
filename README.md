@@ -27,22 +27,33 @@ one place.
 - **Backups and settings** for directories, downloads and updates.
 - **Android app** built from the same code (see [`android/`](android/README.md)). APK builds are published in [manga-dl-apk](https://github.com/rajaneeshacharya321/manga-dl-apk/releases).
 
-## Install and run
+## Why this exists
 
-**Windows exe:** built by GitHub Actions (`.github/workflows/build-exe.yml`, started by hand from the Actions tab) and published on the
-repository's Releases page.
+Following a series across many sites means a pile of tabs, different readers and no memory of where you stopped. Manga DL puts search, reading and downloading in one place, remembers your progress, and keeps the chapters you save readable offline.
 
-**From source:**
+## Install
+
+**Android (7.0 or newer):** download `MangaDL.apk` from the [latest release](https://github.com/rajaneeshacharya321/manga-dl-apk/releases/latest), open it, and allow installs from your browser or file manager when Android asks.
+
+**PC, from source** (needs Python 3):
 
 ```bash
+git clone https://github.com/rajaneeshacharya321/manga-dl-app.git
+cd manga-dl-app
 pip install -r requirements.txt
 python launcher.py        # starts the server and opens your browser
 ```
 
-`pywebview` in `requirements.txt` is optional: it is only used for the Cloudflare "Solve" window.
+`pywebview` in `requirements.txt` is optional: it is only used for the Cloudflare "Solve" window. A Windows exe can be built with the `build-exe.yml` workflow in the Actions tab.
 
-Your data lives in `MangaDL_data/` next to the program. Downloads go to `~/manga_dl/downloads`
-(changeable in Settings).
+Your data lives in `MangaDL_data/` next to the program. Downloads go to `~/manga_dl/downloads` (changeable in Settings).
+
+## How to use
+
+1. **Search.** Type a title; the sites are searched together. The **Titles** selector adds the English or native title.
+2. **Read.** Open a result and pick a chapter. Your progress shows as a ring on the title and in **Home / History**.
+3. **Download.** Queue chapters, then read them offline from the local library.
+4. **Tidy up.** Pin favourite sites, hide ones you don't use, and use **Solve** if a site shows a Cloudflare check (Windows).
 
 ## Tests
 

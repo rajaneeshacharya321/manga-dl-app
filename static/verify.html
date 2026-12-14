@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1013" />
+  <title>Verify sites - manga_dl</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg:#0f1013; --card:#181a1f; --line:#2b2f38; --text:#e9ebf0; --muted:#98a0ae; --accent:#5c9aff;
+            --ok:#4cc38a; --warn:#e6a93a; --bad:#e5484d; --safe-b: env(safe-area-inset-bottom, 0px); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 14px calc(10px); }
+    .row { display:flex; align-items:center; gap:10px; }
+    h1 { font-size:18px; margin:0; flex:1; }
+    a.back { color:var(--muted); text-decoration:none; font-size:14px; padding:6px 0; }
+    .bar { display:flex; gap:8px; margin-top:10px; }
+    button { font:inherit; border:0; border-radius:10px; padding:11px 14px; min-height:44px; cursor:pointer; color:#fff; background:var(--accent); }
+    button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+    button:disabled { opacity:.5; }
+    .bar button { flex:1; }
+    .chips { display:flex; gap:6px; overflow-x:auto; padding:10px 14px 0; scrollbar-width:none; }
+    .chip { flex:none; padding:7px 12px; border-radius:99px; border:1px solid var(--line); color:var(--muted); background:transparent; min-height:36px; font-size:13px; }
+    .chip.on { color:#fff; background:var(--accent); border-color:var(--accent); }
+    .summary { padding:10px 14px 0; color:var(--muted); font-size:13px; }
+    main { padding:10px 14px calc(24px + var(--safe-b)); display:grid; gap:8px; max-width:720px; margin:0 auto; }
+    .site { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .top { display:flex; align-items:center; gap:10px; }
+    .dot { width:10px; height:10px; border-radius:50%; background:var(--muted); flex:none; }
+    .dot.ok { background:var(--ok); } .dot.warn { background:var(--warn); } .dot.bad { background:var(--bad); }
+    .dot.run { background:var(--accent); animation:pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity:.3; } }
+    .name { flex:1; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .site button { min-height:38px; padding:7px 12px; font-size:13px; }
+    .msg { margin:8px 0 0 20px; color:var(--muted); font-size:13px; word-break:break-word; }
+    .acts { margin:8px 0 0 20px; display:flex; gap:8px; flex-wrap:wrap; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row"><a class="back" href="/settings">&larr; Settings</a><h1>Verify sites</h1></div>
+    <div class="bar">
+      <button id="all">Verify all</button>
+      <button id="stop" class="ghost" disabled>Stop</button>
+    </div>
+  </header>
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">All</button>
+    <button class="chip" data-f="ok">Working</button>
+    <button class="chip" data-f="warn">Needs a check</button>
+    <button class="chip" data-f="bad">Not working</button>
+    <button class="chip" data-f="todo">Not tested</button>
+  </div>
+  <div class="summary" id="summary"></div>
+  <main id="list"></main>
+
+<script>
+(function () {
+  const list = document.getElementById("list"), summary = document.getElementById("summary");
+  const allBtn = document.getElementById("all"), stopBtn = document.getElementById("stop");
+  const state = new Map();           // id -> {site, status, result, el}
+  let filter = "all", stopped = false, running = 0;
+
+  const LABEL = { ok: "Working", search_empty: "Search found nothing", no_chapters: "No chapters", captcha: "Needs a check",
+                  blocked: "Blocked", unreachable: "Unreachable", error: "Error" };
+  const KIND = { ok: "ok", captcha: "warn", search_empty: "warn", no_chapters: "bad", blocked: "bad", unreachable: "bad", error: "bad" };
+
+  function render(entry) {
+    const el = entry.el, r = entry.result, s = entry.status;
+    el.dataset.kind = s === "run" ? "run" : r ? (KIND[r.status] || "bad") : "todo";
+    const dot = el.querySelector(".dot"), msg = el.querySelector(".msg"), acts = el.querySelector(".acts"), btn = el.querySelector("button.go");
+    dot.className = "dot " + (el.dataset.kind === "todo" ? "" : el.dataset.kind);
+    btn.disabled = s === "run";
+    btn.textContent = s === "run" ? "Testing..." : r ? "Verify again" : "Verify";
+    acts.innerHTML = "";
+    if (s === "run") { msg.textContent = "Testing search and chapters..."; }
+    else if (!r) { msg.textContent = ""; }
+    else {
+      const bits = [LABEL[r.status] || r.status];
+      if (r.search) bits.push(r.search.count + " results, " + r.search.ms + " ms");
+      if (r.chapters) bits.push(r.chapters.count + " chapters, " + r.chapters.ms + " ms");
+      msg.textContent = bits.join(" · ") + (r.ok ? "" : (r.message ? " — " + r.message : ""));
+      if (r.status === "captcha" || r.status === "blocked" || r.solve_url) addSolve(entry, acts, r);
+    }
+    applyFilter();
+  }
+
+  function addSolve(entry, acts, r) {
+    const open = document.createElement("button");
+    open.textContent = "Open site to tick the check";
+    open.onclick = async () => {
+      let url = r.solve_url || ("https://" + (entry.site.domain || "") + "/");
+      try {
+        const res = await fetch("/api/solve/" + encodeURIComponent(entry.site.id), { method: "POST" });
+        const j = await res.json();
+        if (j.open_url) url = j.open_url;
+        if (j.ok) { verify(entry.site.id); return; }      // solved in the PC window
+      } catch (e) {}
+      window.open(url, "_blank", "noopener");
+    };
+    const again = document.createElement("button");
+    again.className = "ghost"; again.textContent = "I did it, test again";
+    again.onclick = () => verify(entry.site.id);
+    acts.append(open, again);
+  }
+
+  async function verify(id) {
+    const entry = state.get(id); if (!entry || entry.status === "run") return;
+    entry.status = "run"; running++; render(entry); updateSummary();
+    try {
+      const res = await fetch("/api/verify/" + encodeURIComponent(id));
+      entry.result = await res.json();
+    } catch (e) {
+      entry.result = { ok: false, status: "unreachable", message: "The app itself didn't answer." };
+    }
+    entry.status = "done"; running--; render(entry); updateSummary();
+  }
+
+  function applyFilter() {
+    for (const e of state.values()) {
+      const k = e.el.dataset.kind || "todo";
+      e.el.classList.toggle("hidden", filter !== "all" && k !== filter && !(filter === "todo" && k === "run"));
+    }
+  }
+
+  function updateSummary() {
+    let ok = 0, warn = 0, bad = 0, todo = 0;
+    for (const e of state.values()) {
+      const k = e.el.dataset.kind || "todo";
+      if (k === "ok") ok++; else if (k === "warn") warn++; else if (k === "bad") bad++; else todo++;
+    }
+    summary.textContent = ok + " working · " + warn + " need a check · " + bad + " not working · " + todo + " not tested";
+  }
+
+  async function verifyAll() {
+    stopped = false; allBtn.disabled = true; stopBtn.disabled = false;
+    const queue = [...state.keys()].filter((id) => !state.get(id).result || state.get(id).result.status !== "ok");
+    const workers = Array.from({ length: 3 }, async () => {
+      while (queue.length && !stopped) await verify(queue.shift());
+    });
+    await Promise.all(workers);
+    allBtn.disabled = false; stopBtn.disabled = true;
+  }
+
+  allBtn.onclick = verifyAll;
+  stopBtn.onclick = () => { stopped = true; stopBtn.disabled = true; };
+  document.getElementById("chips").onclick = (ev) => {
+    const b = ev.target.closest(".chip"); if (!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b));
+    applyFilter();
+  };
+
+  fetch("/api/sites").then((r) => r.json()).then((sites) => {
+    for (const s of sites) {
+      const el = document.createElement("div");
+      el.className = "site";
+      el.innerHTML = '<div class="top"><span class="dot"></span><span class="name"></span><button class="go">Verify</button></div><div class="msg"></div><div class="acts"></div>';
+      el.querySelector(".name").textContent = s.name;
+      const entry = { site: s, status: "idle", result: null, el };
+      el.querySelector("button.go").onclick = () => verify(s.id);
+      state.set(s.id, entry);
+      list.appendChild(el);
+    }
+    updateSummary();
+  }).catch(() => { summary.textContent = "Couldn't load the site list."; });
+})();
+</script>
+</body>
+</html>

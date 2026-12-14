@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Explore - manga_dl</title>
+  <meta name="description" content="Browse manga and manhwa sources, search across all of them at once, and jump into your downloads and favorites." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="manga_dl" />
+  <meta property="og:title" content="Explore - manga_dl" />
+  <meta property="og:description" content="Browse manga and manhwa sources, search across all of them at once, and jump into your downloads and favorites." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <script src="/sidebar.js"></script>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-mark">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="app-main">
+  <header class="topbar topbar--home">
+    <a class="wordmark topbar-wordmark" href="/">manga_dl</a>
+    <form id="explore-search-form" class="search-form explore-search-form" autocomplete="off">
+      <input
+        id="explore-search-input"
+        class="search-input"
+        type="text"
+        placeholder="Search manga..."
+      />
+      <button class="search-button" type="submit">Search</button>
+      <div id="title-mode" class="title-mode"></div>
+    </form>
+    <nav class="topbar-nav topbar-nav--mobile">
+      <a class="back-link" href="/search">Search</a>
+      <a class="back-link" href="/favorites">Favorites</a>
+      <a class="back-link" href="/downloads">Downloads</a>
+      <a class="back-link" href="/settings">Settings</a>
+    </nav>
+  </header>
+
+  <main class="explore-page">
+
+    <nav class="explore-quick-grid" aria-label="Shortcuts">
+      <a class="explore-quick-btn" href="/downloads">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span>Downloads</span>
+      </a>
+      <a class="explore-quick-btn" href="/favorites">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        <span>Favorites</span>
+      </a>
+      <a class="explore-quick-btn" href="/local.html">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3Z"/></svg>
+        <span>Local storage</span>
+      </a>
+      <a class="explore-quick-btn" href="/settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <section class="explore-section">
+      <div class="explore-section-heading">
+        <h2>Sources</h2>
+        <span id="sources-count" class="hint hint--tight"></span>
+        <button id="edit-sources-btn" class="edit-pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Edit</span>
+        </button>
+      </div>
+      <p id="reorder-hint" class="hint hint--tight reorder-hint">Hold a source and drag it to move it. A moved source is pinned to that spot; tap its pin to unpin.</p>
+      <div id="edit-tools" class="edit-tools" hidden>
+        <input id="edit-filter" class="settings-input edit-filter" type="search"
+               placeholder="Filter sources..." autocomplete="off" spellcheck="false" />
+        <p class="hint hint--tight">Tap sources to select them. Removed sources are only hidden &mdash;
+          restore them any time in Settings &rsaquo; Removed sites.</p>
+      </div>
+      <div id="source-grid" class="source-grid">
+        <p class="hint">Loading sources...</p>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <div id="edit-bar" class="edit-bar" hidden>
+    <span id="edit-bar-count" class="edit-bar-count">0 selected</span>
+    <button id="edit-select-all" class="btn btn--ghost btn--sm" type="button">Select all</button>
+    <button id="edit-remove" class="btn btn--danger btn--sm" type="button" disabled>Remove</button>
+    <button id="edit-done" class="btn btn--primary btn--sm" type="button">Done</button>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <div id="source-tile-template" hidden>
+    <a class="source-tile">
+      <span class="source-tile-logo"></span>
+      <span class="source-tile-name"></span>
+    </a>
+  </div>
+
+  <script src="titles.js"></script>
+  <script src="reorder.js"></script>
+  <script src="explore.js"></script>
+  <script>
+    // Same "Titles" selector as the Search page. The choice is stored in
+    // localStorage, so the search this page hands over to /search uses it.
+    TitleMode.mount(document.getElementById("title-mode"));
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

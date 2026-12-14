@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Reader - manga_dl</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body class="bg-black mode-webtoon">
+  <!-- The page area. Paged modes show one image at a time (#paged); webtoon mode is one long scrolling strip (#webtoon). -->
+  <main id="stage" class="stage">
+    <div id="paged" class="paged scale-screen" hidden>
+      <img id="page-img" class="page-img" alt="" draggable="false" />
+      <div id="page-spinner" class="spinner" hidden></div>
+      <div id="page-error" class="page-error" hidden>
+        <p id="page-error-text">This page didn't load.</p>
+        <button id="page-retry" class="rbtn rbtn--primary" type="button">Retry</button>
+      </div>
+      <div id="end-card" class="end-card" hidden></div>
+    </div>
+    <div id="webtoon" class="webtoon" hidden></div>
+  </main>
+
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p id="loading-text">Loading chapter...</p>
+  </div>
+  <div id="fatal" class="fatal" hidden>
+    <p id="fatal-text"></p>
+    <div class="fatal-actions">
+      <button id="fatal-retry" class="rbtn rbtn--primary" type="button">Try again</button>
+      <button id="fatal-back" class="rbtn" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="page-number" class="page-number" hidden>0 / 0</div>
+  <div id="info-bar" class="info-bar" hidden></div>
+  <div class="blue-overlay"></div>
+  <button id="auto-fab" class="auto-fab" type="button" aria-label="Pause or resume automatic scroll" hidden>&#9654;</button>
+  <div id="dim" class="dim"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <!-- Menus: shown by tapping the middle of the screen. -->
+  <header id="topbar" class="bar bar--top" hidden>
+    <button id="back-btn" class="icon-btn" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="bar-titles">
+      <div id="series-title" class="bar-title"></div>
+      <div id="chapter-title" class="bar-sub"></div>
+    </div>
+    <button id="chapters-btn" class="icon-btn" type="button" aria-label="Chapters">
+      <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+    </button>
+    <button id="settings-btn" class="icon-btn" type="button" aria-label="Reader settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </button>
+  </header>
+
+  <footer id="bottombar" class="bar bar--bottom" hidden>
+    <button id="prev-chapter" class="icon-btn" type="button" aria-label="Previous chapter">
+      <svg viewBox="0 0 24 24"><path d="M19 5v14"/><path d="M17 12L7 5v14z" transform="translate(-2 0)"/></svg>
+    </button>
+    <div class="seek">
+      <span id="seek-cur" class="seek-num">1</span>
+      <input id="seek" class="seek-range" type="range" min="1" max="1" value="1" step="1" aria-label="Page" />
+      <span id="seek-total" class="seek-num">1</span>
+    </div>
+    <button id="next-chapter" class="icon-btn" type="button" aria-label="Next chapter">
+      <svg viewBox="0 0 24 24"><path d="M5 5v14"/><path d="M7 12l10-7v14z" transform="translate(2 0)"/></svg>
+    </button>
+  </footer>
+
+  <!-- Reader settings -->
+  <div id="settings-overlay" class="sheet-overlay" hidden>
+    <section class="sheet" role="dialog" aria-label="Reader settings">
+      <div class="sheet-handle"></div>
+      <h2 class="sheet-title">Reader settings</h2>
+
+      <div class="field">
+        <span class="field-label">Reading mode</span>
+        <div class="seg" data-seg="mode">
+          <button type="button" data-val="ltr">Left to right</button>
+          <button type="button" data-val="rtl">Right to left</button>
+          <button type="button" data-val="vertical">Vertical</button>
+          <button type="button" data-val="webtoon">Webtoon</button>
+        </div>
+      </div>
+
+      <div class="field" data-for="paged">
+        <span class="field-label">Scale type</span>
+        <div class="seg" data-seg="scale">
+          <button type="button" data-val="screen">Fit screen</button>
+          <button type="button" data-val="width">Fit width</button>
+          <button type="button" data-val="height">Fit height</button>
+          <button type="button" data-val="original">Original</button>
+        </div>
+      </div>
+
+      <div class="field" data-for="webtoon">
+        <span class="field-label">Side padding <b id="pad-val">0%</b></span>
+        <input class="range" type="range" min="0" max="20" step="5" data-range="sidePad" />
+      </div>
+
+      <div class="field">
+        <span class="field-label">Background</span>
+        <div class="seg" data-seg="bg">
+          <button type="button" data-val="black">Black</button>
+          <button type="button" data-val="gray">Gray</button>
+          <button type="button" data-val="white">White</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Dim screen <b id="dim-val">0%</b></span>
+        <input class="range" type="range" min="0" max="70" step="5" data-range="dim" />
+      </div>
+
+      <div class="field">
+        <span class="field-label">Brightness <b id="brightness-val">100%</b></span>
+        <input class="range" type="range" min="50" max="150" step="5" data-range="brightness" />
+      </div>
+      <div class="field">
+        <span class="field-label">Contrast <b id="contrast-val">100%</b></span>
+        <input class="range" type="range" min="50" max="150" step="5" data-range="contrast" />
+      </div>
+      <button id="save-page-btn" class="rbtn rbtn--block" type="button">Save page</button>
+      <div class="field">
+        <span class="field-label">Automatic scroll</span>
+        <label class="switch"><span>Enable</span><input id="as-enable" type="checkbox" /></label>
+        <span class="field-label">Speed <b id="as-speed-val">4</b></span>
+        <input class="range" type="range" min="1" max="10" step="1" data-range="autoScrollSpeed" />
+        <label class="switch"><span>Show floating control button</span><input type="checkbox" data-toggle="autoScrollButton" /></label>
+      </div>
+      <label class="switch"><span>Yellowish background (blue filter)</span><input type="checkbox" data-toggle="blueFilter" /></label>
+      <button id="color-reset" class="rbtn rbtn--block" type="button">Reset colour correction</button>
+      <label class="switch"><span>Grayscale</span><input type="checkbox" data-toggle="grayscale" /></label>
+      <label class="switch"><span>Sepia</span><input type="checkbox" data-toggle="sepia" /></label>
+      <label class="switch"><span>Invert colors</span><input type="checkbox" data-toggle="invert" /></label>
+
+      <div class="field" data-for="paged">
+        <span class="field-label">Preload pages</span>
+        <div class="seg" data-seg="preloadPages">
+          <button type="button" data-val="0">Off</button>
+          <button type="button" data-val="1">1</button>
+          <button type="button" data-val="3">3</button>
+          <button type="button" data-val="5">5</button>
+        </div>
+      </div>
+
+      <label class="switch" data-for="webtoon"><span>Gaps between pages (webtoon)</span><input type="checkbox" data-toggle="webtoonGaps" /></label>
+      <label class="switch" data-for="paged"><span>Page slide animation</span><input type="checkbox" data-toggle="pageAnimation" /></label>
+      <label class="switch"><span>Information bar (time and progress)</span><input type="checkbox" data-toggle="infoBar" /></label>
+      <label class="switch" data-for="infobar"><span>Transparent information bar</span><input type="checkbox" data-toggle="infoBarClear" /></label>
+      <label class="switch"><span>Chapter change popup</span><input type="checkbox" data-toggle="chapterPopup" /></label>
+      <label class="switch"><span>Invert navigation keys</span><input type="checkbox" data-toggle="invertNav" /></label>
+      <label class="switch"><span>Ergonomic keys (Right is always next)</span><input type="checkbox" data-toggle="ergoKeys" /></label>
+
+      <label class="switch"><span>Tap zones (left / right turns the page)</span><input type="checkbox" data-toggle="tapZones" /></label>
+      <label class="switch"><span>Invert tap zones</span><input type="checkbox" data-toggle="invertTaps" /></label>
+      <label class="switch" data-for="paged"><span>Double-tap to zoom</span><input type="checkbox" data-toggle="doubleTapZoom" /></label>
+      <label class="switch"><span>Show page number</span><input type="checkbox" data-toggle="pageNumber" /></label>
+      <label class="switch"><span>Keep screen on</span><input type="checkbox" data-toggle="keepAwake" /></label>
+      <label class="switch" id="volume-switch" hidden><span>Turn pages with the volume keys</span><input type="checkbox" data-toggle="volumeKeys" /></label>
+
+      <button id="fullscreen-btn" class="rbtn rbtn--block" type="button" hidden>Toggle fullscreen</button>
+      <button id="settings-close" class="rbtn rbtn--primary rbtn--block" type="button">Done</button>
+    </section>
+  </div>
+
+  <!-- Chapter list -->
+  <div id="chapters-overlay" class="sheet-overlay" hidden>
+    <section class="sheet sheet--list" role="dialog" aria-label="Chapters">
+      <div class="sheet-handle"></div>
+      <h2 class="sheet-title">Chapters</h2>
+      <ul id="chapter-list" class="chapter-list"></ul>
+    </section>
+  </div>
+
+  <script src="reader.js"></script>
+</body>
+</html>

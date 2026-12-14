@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Downloads - manga_dl</title>
+  <meta name="description" content="Your downloaded manga library: browse saved series and chapters, track what you have read, and open chapters offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="manga_dl" />
+  <meta property="og:title" content="Downloads - manga_dl" />
+  <meta property="og:description" content="Your downloaded manga library: browse saved series and chapters, track what you have read, and open chapters offline." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/theme.css" />
+<style>
+:root{--dl-bg:#0f1220;--dl-card:#2f333f;--dl-inner:#10131f;--dl-accent:#a8c0ff;--dl-chip:#d0bcff;--dl-chip-fg:#2a1f55;--dl-text:#e3e2e9;--dl-dim:#a9acb8}
+body{background:var(--dl-bg)}
+.topbar{display:none}
+.dl-bar{display:flex;align-items:center;gap:6px;padding:14px 12px 0;color:var(--dl-text);position:relative}
+.dl-bar .sp{flex:1}
+.dl-icon{background:none;border:0;color:var(--dl-text);width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.dl-icon svg{width:24px;height:24px;fill:currentColor;display:block}
+.dl-icon:active{background:#ffffff1a}
+.dl-menu{position:absolute;right:12px;top:62px;background:var(--dl-card);border-radius:12px;padding:6px 0;min-width:190px;z-index:20;box-shadow:0 8px 24px #0009}
+.dl-menu[hidden]{display:none}
+.dl-menu a,.dl-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--dl-text);padding:12px 18px;font:inherit;text-decoration:none;cursor:pointer}
+.downloads-page{padding:8px 14px 40px;max-width:760px;margin:0 auto}
+.downloads-heading{font-size:34px;font-weight:400;color:var(--dl-text);margin:18px 6px 26px}
+.dl-section{font-size:18px;font-weight:500;color:var(--dl-text);margin:18px 0 12px}
+.q-card{background:var(--dl-card);border-radius:20px;padding:14px;margin:0 0 14px;color:var(--dl-text)}
+.q-head{display:flex;gap:16px;align-items:center;cursor:pointer}
+.q-card img,.q-ph{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none;background:#444;display:block}
+.q-mid{flex:1;min-width:0}
+.q-title{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-sub{color:var(--dl-dim);font-size:14px;margin-top:5px;letter-spacing:.3px}
+.q-pct{font-size:16px;white-space:nowrap}
+.q-chev{width:22px;height:22px;transition:transform .2s;flex:none;color:var(--dl-text);margin-left:4px}
+.q-card.open .q-chev{transform:rotate(180deg)}
+.q-bar{height:5px;border-radius:3px;background:#10131f;margin:14px 0 4px;overflow:hidden}
+.q-bar>i{display:block;height:100%;background:var(--dl-accent);border-radius:3px;transition:width .4s}
+.q-list{display:none;list-style:none;background:var(--dl-inner);border-radius:16px;padding:10px 14px;margin:12px 0 0;max-height:300px;overflow:auto}
+.q-card.open .q-list{display:block}
+.q-list li{display:flex;align-items:center;gap:18px;padding:9px 0;color:#d6d6de}
+.q-num{width:34px;height:34px;border-radius:50%;background:var(--dl-chip);color:var(--dl-chip-fg);display:grid;place-items:center;font-size:14px;flex:none}
+.q-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-st{width:26px;text-align:center;color:#fff;font-size:20px}
+.q-list li.failed .q-st{color:#ff8a80}
+.q-list li.downloading .q-st{color:var(--dl-accent);font-size:14px}
+.q-list li.queued .q-num,.q-list li.cancelled .q-num{opacity:.55}
+.q-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:14px}
+.q-btn{background:none;border:1.5px solid #8b8f9d;color:var(--dl-accent);border-radius:999px;padding:12px 30px;font:inherit;font-weight:600;cursor:pointer}
+.q-done{display:flex;gap:14px;align-items:center}
+</style></head>
+<body>
+  <script src="/sidebar.js"></script>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-mark">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="dl-bar">
+    <button class="dl-icon" id="dl-back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+    <span class="sp"></span>
+    <button class="dl-icon" id="dl-pause-all" aria-label="Pause all"><svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+    <button class="dl-icon" id="dl-more" aria-label="More options"><svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
+    <div class="dl-menu" id="dl-menu" hidden>
+      <button id="dl-resume-all">Resume all</button>
+      <button id="dl-cancel-all">Cancel all</button>
+      <button id="dl-clear">Clear completed</button>
+      <a href="/explore">Explore</a>
+      <a href="/settings">Settings</a>
+      <a href="/search">Search</a>
+    </div>
+  </div>
+
+  <main class="downloads-page">
+    <h1 class="downloads-heading">Downloads</h1>
+    <div id="active"></div>
+    <p id="q-status" class="hint">Loading...</p>
+    <div id="done"></div>
+  </main>
+  <script src="reorder.js"></script>
+  <script src="pins.js"></script>
+  <script src="queue.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

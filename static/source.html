@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Source - manga_dl</title>
+  <meta name="description" content="Browse the latest releases from a single manga source, or search just that source." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="manga_dl" />
+  <meta property="og:title" content="Source - manga_dl" />
+  <meta property="og:description" content="Browse the latest releases from a single manga source, or search just that source." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <script src="/sidebar.js"></script>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-mark">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <header class="topbar">
+    <a class="back-icon-btn" href="/explore" aria-label="Back to Explore">&larr;</a>
+    <h1 id="source-name" class="wordmark source-page-name">Source</h1>
+    <nav class="topbar-nav">
+      <a class="back-link" href="/">Search</a>
+    </nav>
+  </header>
+
+  <main class="source-page">
+    <form id="source-search-form" class="search-form source-search-form" autocomplete="off">
+      <input
+        id="source-search-input"
+        class="search-input"
+        type="text"
+        placeholder="Search this source only..."
+      />
+      <button class="search-button" type="submit">Search</button>
+      <div id="title-mode" class="title-mode"></div>
+    </form>
+
+    <p id="title-mode-note" class="title-mode-note title-mode-note--inline" role="status" hidden></p>
+
+    <p id="source-status" class="hint">Loading...</p>
+
+    <div id="source-grid" class="tile-grid"></div>
+  </main>
+
+  <div id="tile-template" hidden>
+    <a class="card tile-card" target="_self">
+      <div class="card-cover">
+        <span class="card-cover-title"></span>
+      </div>
+      <div class="card-title"></div>
+    </a>
+  </div>
+
+  <script src="titles.js"></script>
+  <script src="source.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1927 @@
+{
+  "adultwebtoon": {
+    "failures": 2,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "allporncomic": {
+    "failures": 0,
+    "hits": 7,
+    "latency_ms": 1385.5372598437327,
+    "searches": 9,
+    "status": "ok"
+  },
+  "altayscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "anigliscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "anisascans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "anshscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "aquamanga": {
+    "failures": 0,
+    "hits": 10,
+    "latency_ms": 823.140194103614,
+    "searches": 12,
+    "status": "ok"
+  },
+  "arcanescans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "arvenscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "aryascans": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "ascalonscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "astrascans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "asurascans": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": null,
+    "searches": 4,
+    "status": "ok"
+  },
+  "asurascansgg": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "babelwuxia": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "bananamanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "bananascancom": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "bestmanhuacom": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "bibimanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "birdmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "bookmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "boyslove": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "cocomic": {
+    "failures": 0,
+    "hits": 8,
+    "latency_ms": 3545.8943497696846,
+    "searches": 8,
+    "status": "ok"
+  },
+  "coffeemanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "coloredmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "comicsvalley": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "comiz": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "constellarcomic": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "cosmicscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "creepyscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "culturedworks": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "cypherscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "darkscan": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "darkscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "daycomics": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "decadencescans": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": null,
+    "searches": 7,
+    "status": "ok"
+  },
+  "dexhentai": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "dragontea": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "drakescans": {
+    "failures": 7,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "duckmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "edoujin": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "elarcpage": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "elftoon": {
+    "failures": 7,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "elitemanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "enryumanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "enthunderscans": {
+    "failures": 7,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "ero18x": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "eromanhwa": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "erosscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "factmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "firescans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "firstkissmanhua": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "freakcomic": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "freakscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "freecomiconline": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "freemanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "freemangatop": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "freewebtooncoins": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "furymanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "gdscans": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": null,
+    "searches": 7,
+    "status": "ok"
+  },
+  "gedecomix": {
+    "failures": 0,
+    "hits": 5,
+    "latency_ms": 731.5259538252055,
+    "searches": 8,
+    "status": "ok"
+  },
+  "goodgirls": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "gourmetscans": {
+    "failures": 0,
+    "hits": 9,
+    "latency_ms": 1781.0000000026776,
+    "searches": 12,
+    "status": "ok"
+  },
+  "grabber": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": 1876.737000002242,
+    "searches": 7,
+    "status": "ok"
+  },
+  "greedscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "harimanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "hentai20": {
+    "failures": 0,
+    "hits": 6,
+    "latency_ms": null,
+    "searches": 9,
+    "status": "ok"
+  },
+  "hentai3z": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "hentai4free": {
+    "failures": 0,
+    "hits": 6,
+    "latency_ms": 1485.0807777181928,
+    "searches": 8,
+    "status": "ok"
+  },
+  "hentaimanga": {
+    "failures": 7,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "hentaiwebtoon": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "hentaixcomic": {
+    "failures": 0,
+    "hits": 7,
+    "latency_ms": 1574.432123675501,
+    "searches": 8,
+    "status": "ok"
+  },
+  "hentaixdickgirl": {
+    "failures": 0,
+    "hits": 5,
+    "latency_ms": 1033.5307062546992,
+    "searches": 8,
+    "status": "ok"
+  },
+  "hentaixyuri": {
+    "failures": 0,
+    "hits": 5,
+    "latency_ms": 1636.1689549997839,
+    "searches": 8,
+    "status": "ok"
+  },
+  "hiperdex": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "hotcomics": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "hunlight": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "huntersscanen": {
+    "failures": 11,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 2,
+    "status": "broken"
+  },
+  "immortalupdates": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "infamousscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "instamanhwa": {
+    "failures": 0,
+    "hits": 6,
+    "latency_ms": 1484.7930021270877,
+    "searches": 8,
+    "status": "ok"
+  },
+  "isekaiscan": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "isekaiscaneu": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "itsyourightmanhua": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "jimanga": {
+    "failures": 0,
+    "hits": 6,
+    "latency_ms": 1279.0946505796974,
+    "searches": 8,
+    "status": "ok"
+  },
+  "kaiscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "kiara18": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "kissmanga": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": null,
+    "searches": 5,
+    "status": "ok"
+  },
+  "komiklab": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "ksgroupscans": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": null,
+    "searches": 7,
+    "status": "ok"
+  },
+  "kumascans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "kunmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "lagoonscans": {
+    "failures": 7,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "leviatanscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "lhtranslation": {
+    "failures": 0,
+    "hits": 6,
+    "latency_ms": 576.893614971936,
+    "searches": 8,
+    "status": "ok"
+  },
+  "likemangain": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "lilymanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "loliconmobi": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "luffymanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "luminousscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "lunarscan": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "luxmanga": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "madaradex": {
+    "failures": 0,
+    "hits": 9,
+    "latency_ms": 1061.9819768049601,
+    "searches": 9,
+    "status": "ok"
+  },
+  "madarascans": {
+    "failures": 7,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manga1001": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manga18fx": {
+    "failures": 7,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manga18x": {
+    "failures": 7,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manga18xyz": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manga1k": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manga1st": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manga68": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaaction": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangabee": {
+    "failures": 11,
+    "hits": 3,
+    "latency_ms": 1919.527467016555,
+    "searches": 3,
+    "status": "broken"
+  },
+  "mangabob": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaclash": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangacrazy": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangacultivator": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangadass": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangadistrict": {
+    "failures": 0,
+    "hits": 9,
+    "latency_ms": 871.0676837566474,
+    "searches": 9,
+    "status": "ok"
+  },
+  "mangadna": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaeclipse": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": null,
+    "searches": 7,
+    "status": "ok"
+  },
+  "mangaeffect": {
+    "failures": 0,
+    "hits": 7,
+    "latency_ms": 10191.07933038714,
+    "searches": 9,
+    "status": "ok_content"
+  },
+  "mangafastnet": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangafireen": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaforfree": {
+    "failures": 0,
+    "hits": 8,
+    "latency_ms": 1320.3156493549461,
+    "searches": 9,
+    "status": "ok"
+  },
+  "mangafoxfull": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangagg": {
+    "failures": 0,
+    "hits": 9,
+    "latency_ms": 1136.320668782959,
+    "searches": 9,
+    "status": "ok"
+  },
+  "mangagojo": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangahall": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangahentai": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangakiss": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangakomi": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaleveling": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangamanhua": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangamaniacs": {
+    "failures": 0,
+    "hits": 4,
+    "latency_ms": 9712.697490002196,
+    "searches": 7,
+    "status": "ok"
+  },
+  "mangaowlblog": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaowlio": {
+    "failures": 0,
+    "hits": 6,
+    "latency_ms": 1362.6156733702428,
+    "searches": 8,
+    "status": "ok"
+  },
+  "mangaowlus": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangapure": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaqueen": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangareadco": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangarock": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangarolls": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangarosie": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaruby": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaryu": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangasushi": {
+    "failures": 0,
+    "hits": 2,
+    "latency_ms": null,
+    "searches": 7,
+    "status": "ok"
+  },
+  "mangasy": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangatop": {
+    "failures": 0,
+    "hits": 5,
+    "latency_ms": 1040.8550213100534,
+    "searches": 5,
+    "status": "ok"
+  },
+  "mangatxcc": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangatxgg": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangatxunofficial": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangatyrant": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaus": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mangaweebs": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuaes": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuafast": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuaga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuahot": {
+    "failures": 0,
+    "hits": 6,
+    "latency_ms": 1484.2912820203992,
+    "searches": 8,
+    "status": "ok"
+  },
+  "manhuaplus": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": null,
+    "searches": 7,
+    "status": "ok"
+  },
+  "manhuascanus": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuasy": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuaus": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuauss": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuazone": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhuazonghe": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwa18app": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwa18cc": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwa18org": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwa68": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwaclan": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwafreak": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwafreake": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwafull": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwahentai": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwahentaito": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwalover": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwamanhua": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwanew": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwaraw": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwarawcom": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwasco": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwatoon": {
+    "failures": 6,
+    "hits": 2,
+    "latency_ms": 1564.8728688866631,
+    "searches": 2,
+    "status": "broken"
+  },
+  "manhwatop": {
+    "failures": 0,
+    "hits": 5,
+    "latency_ms": 684.0872935447743,
+    "searches": 5,
+    "status": "ok"
+  },
+  "manhwax": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manhwaz": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manjanoonen": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manycomic": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manytoon": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manytoonclub": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "manytoonme": {
+    "failures": 10,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "milftoon": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mmscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "mortalsgroove": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "msypublisher": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "murimscan": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "neatmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "newmanhua": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "nightcomic": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "nightscans": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "nitromanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "novelcrow": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "novelmic": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "nvmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "onlymanhwa": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "paritehaber": {
+    "failures": 0,
+    "hits": 5,
+    "latency_ms": 966.9717695126461,
+    "searches": 8,
+    "status": "ok"
+  },
+  "pawmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "petrotechsociety": {
+    "failures": 0,
+    "hits": 5,
+    "latency_ms": 1401.7937391995897,
+    "searches": 8,
+    "status": "ok"
+  },
+  "philiascans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "pianmanga": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "platinumscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "ponymanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "porncomixonline": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "rackusreads": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "ravenscans": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "readcomicsonline": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "readerevilflowers": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "readerspoint": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "readfreecomics": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "readkomik": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "readmanhua": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "reaperscansunoriginal": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "resetscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "rio2manganet": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "rizzcomic": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "rokaricomics": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "scansraw": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "sectscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "setsuscans": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "shibamanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "shojoscans": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "shootingstarscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "sitemanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "skymanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "sleepytranslations": {
+    "failures": 2,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 1,
+    "status": "broken"
+  },
+  "snowmachinetranslation": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "snowscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "spiderscans": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "stkissmangablog": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "stkissmangacom": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "summanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "tcbscansmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "tecnoscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "teenmanhua": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "theguildscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "toomicsen": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "toonchill": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "toongod": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "toonily": {
+    "failures": 0,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 7,
+    "status": "empty"
+  },
+  "toonizy": {
+    "failures": 0,
+    "hits": 4,
+    "latency_ms": 2695.000000001164,
+    "searches": 7,
+    "status": "ok"
+  },
+  "topmanhua": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "topreadmanhwa": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "treemanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "tritinia": {
+    "failures": 0,
+    "hits": 3,
+    "latency_ms": null,
+    "searches": 7,
+    "status": "ok"
+  },
+  "varnascan": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "voidscans": {
+    "failures": 0,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 2,
+    "status": "empty"
+  },
+  "voidscansco": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "vyvymanga": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "webdexscans": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "webtoon": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "webtoonscan": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "webtoonxyz": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "whalemanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "witchscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "woopread": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "xcalibrscans": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "yakshacomics": {
+    "failures": 0,
+    "hits": 7,
+    "latency_ms": null,
+    "searches": 11,
+    "status": "ok"
+  },
+  "yaoihub": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "yaoimobi": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "yaoiscan": {
+    "failures": 13,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "ydcomics": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "zahard": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "zandynofansub": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "zinchanmanga": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  },
+  "zinmangacom": {
+    "failures": 1,
+    "hits": 0,
+    "latency_ms": null,
+    "searches": 0,
+    "status": "broken"
+  }
+}

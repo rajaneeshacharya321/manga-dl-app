@@ -1,0 +1,56 @@
+name: Build Android APK
+# Manual only: start it from the Actions tab. Each run publishes a new release.
+# Without your own signing key every build gets a new debug key, so APKs cannot be installed over each other.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'          # Chaquopy needs a host Python of the same version to resolve pip packages
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools      # the default also asks for 'tools', which the SDK no longer has
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Stage python + web files
+        run: python android/sync.py
+
+      - name: Build the APK
+        working-directory: android
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: 1.${{ github.run_number }}
+        run: gradle --no-daemon assembleRelease
+
+      - name: Keep the APK as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MangaDL-apk
+          path: android/app/build/outputs/apk/release/*.apk
+
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk MangaDL.apk
+          gh release create "android-${{ github.run_number }}" MangaDL.apk \
+            --title "Android build ${{ github.run_number }}" \
+            --notes "Android APK built from commit ${{ github.sha }}"

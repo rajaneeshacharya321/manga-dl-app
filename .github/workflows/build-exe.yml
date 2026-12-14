@@ -1,0 +1,56 @@
+name: Build Windows EXE
+# Manual only: start it from the Actions tab. Each run publishes a new release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt lxml pyinstaller
+
+      - name: Build the exe
+        run: >
+          pyinstaller --noconfirm --onefile --console --name MangaDL --icon icon.ico
+          --add-data "static;static" --add-data "data;data"
+          --collect-submodules lxml
+          launcher.py
+
+      - name: Smoke test (starts it, checks the page loads)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\MangaDL.exe -PassThru -WindowStyle Hidden
+          $ok = $false
+          for ($i = 0; $i -lt 40; $i++) {
+            Start-Sleep -Seconds 1
+            try { if ((Invoke-WebRequest -Uri http://127.0.0.1:5000/ -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200) { $ok = $true; break } } catch { }
+          }
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          if (-not $ok) { throw 'The exe started but the page did not load.' }
+
+      - name: Keep the exe as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MangaDL-exe
+          path: dist/MangaDL.exe
+
+      - name: Publish to Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "pc-${{ github.run_number }}" dist/MangaDL.exe \
+            --title "PC build ${{ github.run_number }}" \
+            --notes "Windows exe built from commit ${{ github.sha }}"

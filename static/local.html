@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local storage - manga_dl</title>
+  <meta name="description" content="Your downloaded manga library: browse saved series and chapters, track what you have read, and open chapters offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="manga_dl" />
+  <meta property="og:title" content="Local storage - manga_dl" />
+  <meta property="og:description" content="Your downloaded manga library: browse saved series and chapters, track what you have read, and open chapters offline." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/theme.css" />
+<style>
+#downloads-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px;padding:0}
+#downloads-list .download-entry,#downloads-list .download-entry-link{display:flex;flex-direction:column;align-items:stretch;background:none;border:0;padding:0;min-width:0}
+#downloads-list .download-entry-cover{width:100%;height:auto;aspect-ratio:2/3;position:relative}
+#downloads-list .history-pct{right:5px;bottom:5px;width:36px;height:36px}
+#downloads-list .history-pct>span{width:29px;height:29px;font-size:10px}
+#downloads-list .history-pct[data-len="3"]>span{font-size:8.5px}
+#downloads-list .download-entry-folder-btn{display:none}
+</style></head>
+<body>
+  <script src="/sidebar.js"></script>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-mark">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <header class="topbar">
+    <a class="wordmark" href="/">manga_dl</a>
+    <nav class="topbar-nav">
+      <a class="back-link" href="/explore">Explore</a>
+      <a class="back-link" href="/settings">Settings</a>
+      <a class="back-link" href="/search">&larr; back to search</a>
+    </nav>
+  </header>
+
+  <main class="downloads-page">
+    <div class="downloads-heading-row">
+      <h1 class="downloads-heading">Local storage</h1>
+      <button id="open-storage-btn" class="btn btn--ghost btn--sm" type="button">
+        Show file location
+      </button>
+    </div>
+    <p id="downloads-status" class="hint">Loading...</p>
+    <ul id="downloads-list" class="downloads-list"></ul>
+  </main>
+
+  <div id="download-entry-template" hidden>
+    <div class="download-entry">
+      <a class="download-entry-link" href="#">
+        <div class="download-entry-cover">
+          <span class="card-cover-title"></span>
+        </div>
+        <div class="download-entry-body">
+          <span class="download-entry-title"></span>
+          <span class="download-entry-meta"></span>
+        </div>
+      </a>
+      <button class="btn btn--ghost btn--sm download-entry-folder-btn" type="button">Show location</button>
+    </div>
+  </div>
+
+  <script src="reorder.js"></script>
+  <script src="pins.js"></script>
+  <script src="downloads.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

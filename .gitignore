@@ -1,0 +1,33 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+logs/
+*.log
+build/
+dist/
+*.spec
+MangaDL_data/
+.env
+.DS_Store
+Thumbs.db
+android/app/src/main/python/
+android/app/src/main/assets/
+android/app/build/
+android/.gradle/
+android/local.properties
+
+# Local backups, build outputs and probe results
+*.bak
+*.bak_*
+*.py.bak*
+*.apk
+probe_out/
+*.done
+cf_retest.json
+retest*.json
+verify_all*.json
+
+# Signing keys never go into the repo
+*.keystore
+*.jks

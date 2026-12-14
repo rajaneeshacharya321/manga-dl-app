@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings - manga_dl</title>
+  <meta name="description" content="Settings for manga_dl: sources, downloads, site ranking and backup." />
+  <meta name="theme-color" content="#0f111a" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/kt.css" />
+</head>
+<body class="kt">
+  <div class="kt-shell">
+    <header class="kt-appbar">
+      <a class="kt-appbar-btn" href="/" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </a>
+      <h1 class="kt-appbar-title">Settings</h1>
+    </header>
+
+    <nav class="kt-list">
+      <a class="kt-pref" href="/settings/rankings">
+        <span class="kt-pref-icon"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM12 5.5v9l6-4.5-6-4.5z"/></svg></span>
+        <span class="kt-pref-body">
+          <span class="kt-pref-title">Manga sources</span>
+          <span class="kt-pref-summary kt-pref-summary--wrap" id="sources-summary">Site rankings</span>
+        </span>
+      </a>
+
+      <a class="kt-pref" href="/verify">
+        <span class="kt-pref-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+        <span class="kt-pref-body">
+          <span class="kt-pref-title">Verify sites</span>
+          <span class="kt-pref-summary kt-pref-summary--wrap">Test which sites are working right now</span>
+        </span>
+      </a>
+
+      <a class="kt-pref" href="/settings/downloads">
+        <span class="kt-pref-icon"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></span>
+        <span class="kt-pref-body">
+          <span class="kt-pref-title">Downloads</span>
+          <span class="kt-pref-summary kt-pref-summary--wrap">Downloads folder, Local manga directories</span>
+        </span>
+      </a>
+
+      <a class="kt-pref" href="/settings/training">
+        <span class="kt-pref-icon"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z"/></svg></span>
+        <span class="kt-pref-body">
+          <span class="kt-pref-title">Train site ranking</span>
+          <span class="kt-pref-summary kt-pref-summary--wrap">Keywords, Search order</span>
+        </span>
+      </a>
+
+      <a class="kt-pref" href="/settings/removed-sites">
+        <span class="kt-pref-icon"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span>
+        <span class="kt-pref-body">
+          <span class="kt-pref-title">Removed sites</span>
+          <span class="kt-pref-summary kt-pref-summary--wrap" id="removed-summary">Restore or permanently remove</span>
+        </span>
+      </a>
+
+      <a class="kt-pref" href="/settings/backup">
+        <span class="kt-pref-icon"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></span>
+        <span class="kt-pref-body">
+          <span class="kt-pref-title">Backup and restore</span>
+          <span class="kt-pref-summary kt-pref-summary--wrap">Create or restore a backup</span>
+        </span>
+      </a>
+
+      <a class="kt-pref" href="/settings/updates">
+        <span class="kt-pref-icon"><svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.875 6.875 0 0 0 0 9.79 7.02 7.02 0 0 0 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3v7.12z"/></svg></span>
+        <span class="kt-pref-body">
+          <span class="kt-pref-title">Updates</span>
+          <span class="kt-pref-summary kt-pref-summary--wrap" id="updates-summary">Check for and install new versions</span>
+        </span>
+      </a>
+
+      <div class="kt-pref" style="cursor:default">
+        <span class="kt-pref-icon"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></span>
+        <span class="kt-pref-body">
+          <span class="kt-pref-title">About</span>
+          <span class="kt-pref-summary kt-pref-summary--wrap">manga_dl. Read in the built-in reader, or point Kotatsu or any comic reader at your downloads folder.</span>
+        </span>
+      </div>
+    </nav>
+  </div>
+  <script src="/settings.js"></script>
+</body>
+</html>

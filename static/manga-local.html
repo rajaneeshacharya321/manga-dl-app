@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>manga_dl</title>
+  <meta name="description" content="A manga from your local library: browse its downloaded chapters and track what you have read." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="manga_dl" />
+  <meta property="og:title" content="manga_dl" />
+  <meta property="og:description" content="A manga from your local library: browse its downloaded chapters and track what you have read." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <script src="/sidebar.js"></script>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-mark">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <header class="topbar manga-topbar">
+    <button id="back-btn" class="back-icon-btn" type="button" aria-label="Back">&larr;</button>
+    <div class="manga-topbar-spacer"></div>
+    <div class="manga-topbar-icons">
+      <button id="open-folder-btn" class="icon-btn" type="button" title="Show file location">&#128193;</button>
+      <button id="open-kotatsu-btn" class="icon-btn" type="button" title="Open Kotatsu" hidden>&#128214;</button>
+    </div>
+  </header>
+
+  <p class="offline-banner">
+    Not downloaded through this app -- likely imported from Kotatsu, or copied in by hand.
+    Chapters below come straight from what's already in the folder.
+  </p>
+
+  <main class="manga-page">
+    <section class="manga-header">
+      <div id="manga-cover" class="manga-cover">
+        <span id="manga-cover-title" class="card-cover-title"></span>
+      </div>
+      <div class="manga-meta">
+        <h1 id="manga-title" class="manga-title"></h1>
+      </div>
+    </section>
+
+    <section id="manga-info-card" class="manga-info-card">
+      <div class="manga-info-row">
+        <span class="manga-info-label"><span class="manga-info-icon" aria-hidden="true">&#128218;</span>Chapters on device</span>
+        <span id="manga-info-chapters" class="manga-info-value"></span>
+      </div>
+      <div id="manga-info-read-row" class="manga-info-row" hidden>
+        <span class="manga-info-label"><span class="manga-info-icon" aria-hidden="true">&#128065;</span>Read</span>
+        <span id="manga-info-read" class="manga-info-value"></span>
+      </div>
+    </section>
+
+    <section class="chapters-section">
+      <div class="chapters-heading-row">
+        <h2 class="chapters-heading">Chapters</h2>
+        <p id="chapters-status" class="hint hint--tight">Loading chapters...</p>
+      </div>
+
+      <ul id="chapter-list" class="chapter-list"></ul>
+    </section>
+  </main>
+
+  <div id="chapter-row-template" hidden>
+    <li class="chapter-row">
+      <span class="chapter-row-num"></span>
+      <span class="chapter-row-title-wrap">
+        <span class="chapter-row-title"></span>
+        <span class="chapter-row-badges">
+          <span class="chapter-row-badge chapter-row-badge--read" hidden>&#128065; Read</span>
+        </span>
+      </span>
+      <span class="chapter-row-actions">
+        <button class="btn btn--ghost chapter-readstate-btn" type="button">Mark read</button>
+        <button class="btn btn--ghost chapter-read-btn" type="button">Read</button>
+      </span>
+    </li>
+  </div>
+
+  <script src="manga-local.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

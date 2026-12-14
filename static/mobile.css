@@ -1,0 +1,176 @@
+/*
+ * mobile.css -- phone + Android-app layer. Loaded by sidebar.js after style.css, so it overrides at equal specificity.
+ * Everything here is inside (max-width: 899px) except the safe-area and touch basics, so the desktop look is untouched.
+ */
+
+/* ---- Basics for any touch device ------------------------------------------------------------------------------- */
+html { -webkit-text-size-adjust: 100%; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }              /* anything smaller makes iOS/Android browsers zoom on focus */
+  .btn, .search-button, .chapter-download-btn { min-height: 44px; }
+  .card:hover .card-cover, .card:hover .card-cover img { transform: none; }   /* no sticky hover after a tap */
+}
+/* overscroll-behavior must sit on <html>: on <body> (a scroll box that never scrolls itself) it swallows every swipe. */
+html.is-app { overscroll-behavior-y: none; }
+html.is-app body { user-select: none; -webkit-user-select: none; }
+html.is-app input, html.is-app textarea { user-select: text; -webkit-user-select: text; }
+
+@media (max-width: 899px) {
+  :root {
+    --tabbar-h: calc(3.9rem + env(safe-area-inset-bottom, 0px));
+    --gutter: 1rem;
+  }
+  body { padding-bottom: calc(var(--tabbar-h) + 1rem); overflow-x: clip; }   /* clip, not hidden: body stays out of scrolling */
+
+  /* ---- Storage row: path on its own line, Browse and Save side by side under it ------------------------------ */
+  .settings-row { flex-wrap: wrap; }
+  .settings-row .settings-input { flex: 1 1 100%; min-width: 0; }
+  .settings-row .btn { flex: 1; }
+
+  /* ---- Bottom tab bar: icon + label, pill on the active tab -------------------------------------------------- */
+  .tabbar {
+    padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.15rem;
+  }
+  .tabbar-link {
+    flex-direction: column;
+    gap: 0.15rem;
+    height: 3.2rem;
+    border-radius: 16px;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .tabbar-link svg { width: 22px; height: 22px; transition: transform 0.18s var(--ease); }
+  .tabbar-label { display: block; line-height: 1; }
+  .tabbar-link--active {
+    color: var(--text);
+    background: var(--accent-gradient-soft);
+  }
+  .tabbar-link--active svg { color: var(--accent-bright); transform: translateY(-1px); }
+  .tabbar-link:active { background: var(--ink-panel-hover); }
+
+  /* ---- Top bar: slim, safe-area aware, search on its own row ------------------------------------------------ */
+  .topbar {
+    flex-wrap: wrap;
+    gap: 0.6rem 0.75rem;
+    padding: calc(0.7rem + env(safe-area-inset-top, 0px)) var(--gutter) 0.7rem;
+  }
+  /* No "manga_dl" text and no little logo block in the phone top bar: the tab bar already says where you are. The
+     source page's own title (an <h1 class="wordmark">) keeps its text, only the logo block goes. */
+  .topbar > a.wordmark, .topbar-wordmark { display: none; }
+  .wordmark::before { display: none; }
+  .topbar-nav { display: none; }                              /* the tab bar already links everywhere */
+  .topbar--redundant { display: none; }
+  .topbar { gap: 0.5rem; }
+
+  /* Search box + Search button + Titles selector all on ONE line: the input takes whatever room is left. */
+  .search-form, .explore-search-form {
+    flex: 1 1 100%;
+    order: 3;
+    margin: 0;
+    max-width: none;
+    position: relative;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .search-input {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 46px;
+    border-radius: 14px;
+    padding-left: 0.9rem;
+    padding-right: 0.6rem;
+  }
+  .search-button { flex: 0 0 auto; border-radius: 12px; padding-inline: 0.85rem; }
+  .title-mode { flex: 0 0 auto; gap: 0.3rem; }
+  .title-mode-label { flex: 0 0 auto; }
+  .title-mode-caption { display: none; }                     /* the dropdown says it all: As typed / + Alt titles / Custom */
+  .title-mode-select {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 7.2rem;
+    min-height: 46px;
+    padding: 0 0.4rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+  }
+  .title-mode-count { min-height: 46px; width: 2.9rem; padding: 0.2rem; font-size: 0.85rem; }
+
+  /* ---- Page rhythm ------------------------------------------------------------------------------------------ */
+  .rows, .manage-page, main { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .site-row { margin-bottom: 1.4rem; }
+  .site-row-header { padding-bottom: 0.5rem; }
+  .site-name { font-size: 1rem; }
+
+  /* ---- Cards: bigger covers, swipe rows snap to a card ------------------------------------------------------- */
+  .site-track-wrap {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .site-track-wrap::-webkit-scrollbar { display: none; }
+  .site-track { gap: 0.7rem; }
+  .card { flex: 0 0 min(38vw, 160px); scroll-snap-align: start; border-radius: 14px; }
+  .card:active { transform: scale(0.97); }
+  .card-title { font-size: 0.82rem; line-height: 1.25; }
+
+  /* ---- Lists (chapters, downloads, sites): full-width rows with comfortable tap height ---------------------- */
+  .chapter-row { min-height: 52px; padding-block: 0.55rem; }
+  .chapter-download-btn { min-width: 44px; }
+  .btn { border-radius: 14px; }
+
+  /* ---- Modals and menus become bottom sheets ---------------------------------------------------------------- */
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal-panel {
+    width: 100%;
+    max-width: none;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    animation: sheet-up 0.22s var(--ease);
+  }
+  .modal-panel::after {                                       /* grab handle */
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 38px;
+    height: 4px;
+    margin-left: -19px;
+    border-radius: 2px;
+    background: var(--hairline-bright);
+  }
+  .menu-dropdown { max-width: calc(100vw - 1.5rem); }
+  .bottom-bar { bottom: var(--tabbar-h); }                    /* action bars sit above the tab bar, not under it */
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-panel { animation: none; }
+}
+
+/* ---- Very small phones ------------------------------------------------------------------------------------------ */
+@media (max-width: 340px) {
+  .tabbar-label { display: none; }
+  .tabbar-link { height: 2.8rem; }
+  .card { flex-basis: 42vw; }
+}
+
+/* ---- Landscape phones: reclaim vertical space -------------------------------------------------------------------- */
+@media (max-width: 899px) and (max-height: 480px) {
+  .tabbar-label { display: none; }
+  .tabbar-link { height: 2.6rem; }
+  :root { --tabbar-h: calc(3.2rem + env(safe-area-inset-bottom, 0px)); }
+}

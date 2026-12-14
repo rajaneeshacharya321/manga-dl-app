@@ -1,0 +1,366 @@
+/*
+ * kt.css -- Kotatsu-style (Material 3 dark) look for the Settings pages only.
+ * Everything is scoped under body.kt so the rest of the app keeps its own
+ * theme. Mirrors Kotatsu's settings list, Downloads screen, "Local manga
+ * directories" cards, the radio dialog and the blue Add button.
+ */
+body.kt {
+  --kt-bg: #0f1220;
+  --kt-card: #2f333f;
+  --kt-card-border: #2f333f;
+  --kt-text: #e3e2e9;
+  --kt-text-dim: #a9acb8;
+  --kt-text-faint: #8f91a1;
+  --kt-divider: #232635;
+  --kt-primary: #a8c0ff;
+  --kt-section: #b9b6f3;
+  --kt-track: #3a3c5a;
+  --kt-track-dim: #2a2c42;
+  --kt-dialog: #262834;
+  --kt-fab: #0a3f94;
+  --kt-fab-text: #dce2ff;
+  --kt-ripple: rgba(255, 255, 255, 0.08);
+
+  margin: 0;
+  background: var(--kt-bg);
+  color: var(--kt-text);
+  font-family: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+body.kt::before,
+body.kt::after { display: none; }
+
+body.kt .kt-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ---- top app bar ---------------------------------------------------- */
+.kt-appbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 4px;
+  background: var(--kt-bg);
+}
+.kt-appbar-btn {
+  width: 48px;
+  height: 48px;
+  margin: 0 4px 0 8px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--kt-text);
+  cursor: pointer;
+  text-decoration: none;
+}
+.kt-appbar-btn:hover { background: var(--kt-ripple); }
+.kt-appbar-btn svg { width: 24px; height: 24px; fill: currentColor; }
+.kt-appbar-title {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+  padding-left: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- preference rows ------------------------------------------------ */
+.kt-list { padding: 8px 0 96px; }
+
+.kt-pref {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 16px 24px 16px 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  box-sizing: border-box;
+}
+.kt-pref:hover,
+.kt-pref:active { background: var(--kt-ripple); }
+.kt-pref-icon {
+  flex: 0 0 72px;
+  display: grid;
+  place-items: center start;
+  padding-left: 24px;
+  box-sizing: border-box;
+}
+.kt-pref-icon svg { width: 24px; height: 24px; fill: var(--kt-text); }
+.kt-pref--noicon { padding-left: 72px; }
+.kt-pref--noicon .kt-pref-icon { display: none; }
+.kt-pref-body { flex: 1; min-width: 0; }
+.kt-pref-title {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--kt-text);
+}
+.kt-pref-summary {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--kt-text-dim);
+  word-break: break-all;
+}
+.kt-pref-summary--wrap { word-break: normal; }
+
+.kt-section-title {
+  padding: 24px 24px 8px 72px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--kt-section);
+}
+.kt-hr { height: 1px; margin: 8px 0; background: var(--kt-divider); border: 0; }
+.kt-status { margin: 4px 24px 0 72px; font-size: 14px; line-height: 20px; color: var(--kt-text-dim); }
+
+/* ---- Local manga directories --------------------------------------- */
+.kt-cards { padding: 16px 16px 112px; display: grid; gap: 12px; }
+.kt-card {
+  padding: 18px 20px 12px;
+  border: 1px solid var(--kt-card-border);
+  border-radius: 20px;
+  background: var(--kt-card);
+}
+.kt-card-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--kt-text);
+  word-break: break-word;
+}
+.kt-card-path {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--kt-text-dim);
+  word-break: break-all;
+}
+.kt-card-space { display: flex; align-items: center; gap: 24px; }
+.kt-card-space-text { font-size: 15px; color: var(--kt-text-dim); white-space: nowrap; }
+.kt-bar {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--kt-track);
+}
+.kt-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: var(--kt-track);
+}
+.kt-bar-fill::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--kt-primary);
+}
+.kt-card--selected .kt-bar { background: var(--kt-track-dim); }
+.kt-card--selected .kt-bar-fill { background: var(--kt-primary); }
+.kt-card--selected .kt-bar-fill::after { background: #1b1d3a; }
+.kt-card--missing .kt-card-path { color: var(--kt-text-faint); }
+.kt-card-note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--kt-text-dim);
+}
+.kt-card-note--bold { font-weight: 700; color: var(--kt-text); }
+.kt-card-actions { display: flex; justify-content: flex-end; min-height: 40px; padding-top: 4px; }
+.kt-card-spacer { height: 12px; }
+
+.kt-text-btn {
+  min-width: 64px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--kt-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.kt-text-btn:hover { background: rgba(188, 195, 255, 0.1); }
+.kt-text-btn:disabled { color: var(--kt-text-faint); cursor: default; background: transparent; }
+
+.kt-fab {
+  position: fixed;
+  right: max(16px, calc(50% - 360px + 16px));
+  bottom: 16px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 0 24px 0 20px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--kt-fab);
+  color: var(--kt-fab-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.kt-fab svg { width: 24px; height: 24px; fill: currentColor; }
+.kt-fab:hover { filter: brightness(1.15); }
+
+/* ---- dialog --------------------------------------------------------- */
+.kt-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.62);
+}
+.kt-scrim[hidden] { display: none; }
+.kt-dialog {
+  width: min(100%, 420px);
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0 12px;
+  border-radius: 28px;
+  background: var(--kt-dialog);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+.kt-dialog-title {
+  margin: 0 0 16px;
+  padding: 0 24px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  color: var(--kt-text);
+}
+.kt-dialog-body { overflow-y: auto; padding: 0 0 8px; }
+.kt-radio {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  cursor: pointer;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  box-sizing: border-box;
+}
+.kt-radio:hover { background: var(--kt-ripple); }
+.kt-radio-dot {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--kt-text-dim);
+  border-radius: 50%;
+  position: relative;
+}
+.kt-radio--on .kt-radio-dot { border-color: var(--kt-primary); }
+.kt-radio--on .kt-radio-dot::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--kt-primary);
+}
+.kt-radio-text { min-width: 0; }
+.kt-radio-title { display: block; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--kt-text); }
+.kt-radio-sub { display: block; font-size: 16px; line-height: 24px; color: var(--kt-text-dim); word-break: break-all; }
+.kt-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px 4px; }
+
+.kt-dialog-input {
+  display: block;
+  width: calc(100% - 48px);
+  margin: 0 24px 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--kt-text-faint);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--kt-text);
+  font: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.kt-dialog-input:focus { outline: none; border-color: var(--kt-primary); box-shadow: 0 0 0 1px var(--kt-primary); }
+.kt-dialog-hint { margin: 8px 24px 0; font-size: 14px; color: var(--kt-text-dim); }
+
+/* ---- snackbar ------------------------------------------------------- */
+.kt-snack {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  z-index: 60;
+  transform: translateX(-50%);
+  max-width: min(92vw, 520px);
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: #e3e1ec;
+  color: #1b1b23;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.kt-snack[hidden] { display: none; }
+
+/* ---- training page (reuses the existing card markup/ids) ------------ */
+body.kt .kt-pad { padding: 0 24px 96px; }
+body.kt .kt-pad .hint { color: var(--kt-text-dim); }
+body.kt .kt-pad .settings-label { display: block; margin: 16px 0 8px; color: var(--kt-text-dim); font-size: 14px; }
+body.kt .kt-pad .settings-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid var(--kt-text-faint);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--kt-text);
+  font: inherit;
+}
+body.kt .kt-pad .settings-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+body.kt .kt-pad .btn {
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--kt-card-border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--kt-primary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: none;
+}
+body.kt .kt-pad .btn--primary { background: var(--kt-primary); color: #1b1d3a; border-color: transparent; }
+body.kt .kt-pad .manga-progress-bar { height: 8px; border-radius: 4px; background: var(--kt-track-dim); overflow: hidden; flex: 1; }
+body.kt .kt-pad .manga-progress-fill { height: 100%; background: var(--kt-primary); }
+body.kt .kt-pad .manga-progress-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }

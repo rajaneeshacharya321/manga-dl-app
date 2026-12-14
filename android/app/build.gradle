@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'app.mangadl'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.mangadl'
+        minSdk 24
+        targetSdk 34
+        versionCode = (System.getenv('APP_VERSION_CODE') ?: '1').toInteger()
+        versionName = System.getenv('APP_VERSION_NAME') ?: '1.0'
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+    }
+
+    signingConfigs {
+        // Signed with the default debug key, which Gradle creates on the first build. For builds that install over each other, set storeFile to your own keystore.
+        debug {
+            // storeFile file('path/to/your-own.keystore')   // optional: keep one stable key across builds
+            // Sign with every scheme: some installers/ROMs reject an APK that only has the v2 block ("package appears to be invalid").
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.12'
+        pip {
+            install 'requests'
+            install 'beautifulsoup4'
+            install 'flask'
+        }
+    }
+}
+
+dependencies {
+    // Keeps the old kotlin-stdlib-jdk7/jdk8 jars in step with kotlin-stdlib (otherwise: duplicate classes).
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}

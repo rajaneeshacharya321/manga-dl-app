@@ -1,0 +1,4 @@
+requests
+beautifulsoup4
+flask
+pywebview  # optional: the in-app 'Solve' window for Cloudflare checks (Windows: uses Edge WebView2)

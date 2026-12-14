@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site rankings - manga_dl</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <script src="/sidebar.js"></script>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-mark"><span></span><span></span><span></span></div>
+  </div>
+  <header class="topbar">
+    <a class="wordmark" href="/">manga_dl</a>
+    <nav class="topbar-nav">
+      <a class="back-link" href="/search">Search</a>
+      <a class="back-link" href="/explore">Explore</a>
+      <a class="back-link" href="/downloads">Downloads</a>
+      <a class="back-link back-link--active" href="/settings">Settings</a>
+    </nav>
+  </header>
+
+  <main class="manage-page">
+    <a class="manage-back" href="/settings">&lsaquo; Settings</a>
+    <h1 class="page-heading">Site rankings</h1>
+    <p class="hint hint--tight manage-intro">
+      Give a site a fixed rank and it always sits there &mdash; rank 1 is searched first.
+      Every site you <em>don't</em> pin keeps filling the remaining spots in its automatic order
+      (proven sites first), so automatic ranking and training keep working untouched.
+      Pinned sites are always searched, even past the automatic cut-off.
+      Sites that can't be reached are kept at the very bottom, where you can remove them.
+    </p>
+
+    <div class="manage-toolbar">
+      <input id="rank-search" class="settings-input" type="search" placeholder="Search sites..." autocomplete="off" spellcheck="false" />
+      <div class="chip-row" role="group" aria-label="Filter">
+        <button class="chip chip--active" data-filter="all" type="button">All</button>
+        <button class="chip" data-filter="pinned" type="button">Pinned</button>
+        <button class="chip" data-filter="auto" type="button">Auto-searched</button>
+        <button class="chip" data-filter="dead" type="button">Not working</button>
+      </div>
+    </div>
+    <div class="manage-summary">
+      <span id="rank-summary" class="hint hint--tight"></span>
+      <button id="clear-pins-btn" class="btn btn--ghost btn--sm" type="button" hidden>Clear all pins</button>
+    </div>
+
+    <ol id="rank-list" class="site-list"><li class="hint">Loading...</li></ol>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/site-list.js"></script>
+  <script src="/rankings.js"></script>
+  <script src="/site.js"></script>
+</body>
+</html>

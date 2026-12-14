@@ -1,0 +1,828 @@
+﻿/*
+ * theme.css -- flat, calm look for the whole app. Loaded last (by sidebar.js, after style.css and mobile.css), so it
+ * wins at equal specificity. To change the colour scheme edit ONLY the variables in the first block.
+ *   - neutral graphite surfaces, one flat blue accent (no gradients, no purple/orange)
+ *   - small corner radii (8px buttons / fields, 12px cards and sheets), no pills on buttons
+ *   - no glows, no blurred bars: shadows are short and tight, bars are solid
+ */
+:root {
+  /* Palette taken from the Downloads page (deep navy page, grey tonal cards, light-blue accent, lavender chips), now used everywhere */
+  --ink: #0f1220;
+  --ink-panel: #1a1e2e;
+  --ink-panel-raised: #2f333f;
+  --ink-panel-hover: #3a3f4e;
+  --hairline: #2b3040;
+  --hairline-bright: #444a60;
+  --text: #e3e2e9;
+  --text-dim: #a9acb8;
+
+  --accent: #a8c0ff;
+  --accent-bright: #c3d3ff;
+  --accent-dim: #3b4066;
+  --accent2: #a8c0ff;
+  --accent-gradient: linear-gradient(var(--accent), var(--accent));            /* flat on purpose */
+  --accent-gradient-soft: linear-gradient(rgba(168, 192, 255, 0.16), rgba(168, 192, 255, 0.16));
+  --chip: #d0bcff;
+  --chip-fg: #2a1f55;
+
+  --info: #5ccfa3;
+  --info-dim: #1b3d33;
+
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-accent: none;
+  --shadow-glow: none;
+}
+
+/* ---- Background and bars: flat and solid, nothing blurred ------------------------------------------------------- */
+body { background-image: none; background-color: var(--ink); }
+.topbar, .sidebar, .tabbar, .bottom-bar, .edit-bar, .scroll-top-btn, .toast {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.topbar, .sidebar, .tabbar { background: var(--ink); }
+.bottom-bar, .edit-bar, .toast { background: var(--ink-panel); }
+.topbar { box-shadow: none; }
+.topbar::after, .bottom-bar::before, .manga-info-card::before, .modal-panel::before, .tabbar::before, .tabbar::after { display: none !important; }
+.tabbar { border-top: none; box-shadow: none; background: var(--ink-panel); }
+
+.wordmark { background: none; color: var(--text); -webkit-background-clip: border-box; background-clip: border-box; }
+.wordmark::before { background: var(--accent); box-shadow: none; border-radius: 2px; }
+.site-dot { background: var(--accent); box-shadow: none; }
+
+/* ---- Buttons: 8px corners, flat fills, no glow ------------------------------------------------------------------- */
+.btn, .btn--favorite, .btn--ghost, .btn--primary, .btn--danger, .search-button, .edit-pill, .edit-bar,
+.chapter-download-btn, .explore-quick-btn, .bottom-bar-btn, .link-btn, .chip, .icon-btn, .modal-more-btn,
+.menu-item, .scroll-top-btn {
+  border-radius: var(--radius);
+}
+.edit-bar { border-radius: var(--radius-lg); }
+.scroll-top-btn { border-radius: 12px; }
+.btn, .btn--ghost, .btn--favorite { box-shadow: none; }
+.btn--primary, .search-button, .chapter-download-btn, .btn--favorite-active {
+  background: var(--accent);
+  color: #0b1220;
+  box-shadow: none;
+  border: 1px solid transparent;
+}
+.btn--primary:hover:not(:disabled), .search-button:hover, .chapter-download-btn:hover:not(:disabled),
+.btn--favorite-active:hover:not(:disabled) {
+  background: var(--accent-bright);
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+.btn--primary:active:not(:disabled), .search-button:active, .chapter-download-btn:active:not(:disabled) {
+  background: var(--accent);
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+.btn--ghost:hover:not(:disabled), .btn--favorite:hover:not(:disabled), .edit-pill:hover, .explore-quick-btn:hover {
+  background: var(--ink-panel-hover);
+  border-color: var(--hairline-bright);
+  box-shadow: none;
+  transform: none;
+}
+.chip--active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-bright); }
+
+/* ---- Hover/focus "glow" on cards, rows, tiles -------------------------------------------------------------------- */
+.card:hover .card-cover, .source-tile:hover .source-tile-logo, .download-entry:hover, .settings-card:hover,
+.chapter-row:hover { box-shadow: none; }
+.card:hover .card-cover, .source-tile:hover .source-tile-logo { border-color: var(--hairline-bright); }
+.card-cover, .source-tile-logo, .card { border-radius: 10px; }
+.settings-card, .download-entry, .manga-info-card, .batch-panel { border-radius: var(--radius-lg); }
+.modal-panel { box-shadow: none; border: 1px solid var(--hairline); }
+.menu-dropdown { box-shadow: var(--shadow-md); border-radius: var(--radius-lg); }
+.search-input:focus, .settings-input:focus, .rank-input:focus, .title-mode-count:focus {
+  border-color: var(--accent);
+  box-shadow: none;
+  outline: none;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pin-pill { background: var(--accent-dim); color: var(--accent-bright); }
+@keyframes site-flash { 0%, 40% { box-shadow: 0 0 0 2px var(--accent); } }
+
+/* ---- Search bar: input + search icon fused into one field, Titles selector beside it ---------------------------- */
+.search-form, .explore-search-form, .source-search-form {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+}
+.search-form .search-input, .explore-search-form .search-input, .source-search-form .search-input {
+  border-radius: var(--radius) 0 0 var(--radius);
+  border-right: none;
+  background: var(--ink-panel-raised);
+  min-height: 46px;
+}
+.search-button {
+  flex: 0 0 46px;
+  width: 46px;
+  min-height: 46px;
+  padding: 0;
+  margin: 0 0.5rem 0 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0;                                  /* label hidden, icon drawn below; aria still reads "Search" */
+  color: transparent;
+  background-color: var(--accent);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 22px 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E");
+}
+.title-mode { display: flex; align-items: stretch; gap: 0.35rem; flex: 0 0 auto; }
+.title-mode-select, .title-mode-count {
+  min-height: 46px;
+  border-radius: var(--radius);
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+}
+.title-mode--on .title-mode-select, .title-mode--on .title-mode-count { border-color: var(--accent); }
+
+/* ---- Bottom tabs: flat indicator ---------------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  /* Bottom navigation, Material 3 / Mihon style: the highlight is a pill around the ICON only, label sits below. */
+  .tabbar { padding: 0.45rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom, 0px)); gap: 0; }
+  .tabbar-link {
+    height: auto;
+    padding: 0.1rem 0;
+    gap: 0.25rem;
+    border-radius: 0;
+    background: none !important;
+    color: var(--text-dim);
+  }
+  .tabbar-link svg {
+    width: 62px;
+    height: 32px;
+    padding: 4px 19px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tabbar-label { font-size: 0.7rem; font-weight: 600; }
+  .tabbar-link:active svg { background: var(--ink-panel-hover); }
+  .tabbar-link--active { color: var(--text); }
+  .tabbar-link--active svg { background: var(--accent-dim); color: var(--accent-bright); transform: none; }
+  :root { --tabbar-h: calc(4.3rem + env(safe-area-inset-bottom, 0px)); }
+  .btn { border-radius: var(--radius); }
+  .card { border-radius: 10px; }
+  .modal-panel { border-radius: 16px 16px 0 0; border-bottom: none; }
+  .search-form, .explore-search-form { gap: 0; }
+  .search-input { border-radius: var(--radius) 0 0 var(--radius); min-height: 46px; }
+  .search-button { border-radius: 0 var(--radius) var(--radius) 0; padding: 0; }
+  .title-mode-select, .title-mode-count { border-radius: var(--radius); }
+}
+
+/* ---- Cover cards, Mihon "compact grid": title sits on the cover, bottom-aligned over a dark scrim ----------------- */
+.card { position: relative; gap: 0; }
+.card:hover .card-cover, .card:hover .card-cover img { transform: none; }
+.card-cover { border-radius: 10px; border: none; padding: 0; background: var(--ink-panel-raised); }
+.card .card-title {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0 0.5rem 0.45rem;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.card::after {                                    /* dark scrim so the title reads on any cover */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.85));
+  pointer-events: none;
+}
+.card .card-cover-title { padding: 0.55rem; }
+.tile-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0.7rem 0.6rem; }
+.tile-grid .card { width: 100%; flex: none; }
+.tile-grid .card-cover { width: 100%; height: auto; aspect-ratio: 2 / 3; }
+
+/* ---- Downloads + History: Kotatsu-style list (flat rows, cover left, thin progress bar, icon action on the right) --- */
+.downloads-page .downloads-heading, .page-heading { font-size: 1.25rem; font-weight: 600; }
+.downloads-list { gap: 0; }
+.download-entry, .download-entry:hover {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  padding: 0.55rem 0;
+  gap: 0.35rem;
+}
+.download-entry-link { gap: 0.85rem; }
+.download-entry-cover { width: 56px; height: 80px; border-radius: 8px; border: none; background: var(--ink-panel-raised); }
+.download-entry-body { gap: 0.2rem; }
+.download-entry-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.download-entry-meta { font-size: 0.8rem; color: var(--text-dim); }
+.download-entry-progress { gap: 0.6rem; margin-top: 0.15rem; }
+.manga-progress-bar { height: 4px; border: none; border-radius: 2px; background: var(--ink-panel-hover); }
+.manga-progress-fill { border-radius: 2px; }
+.manga-progress-pct { font-size: 0.72rem; color: var(--text-dim); min-width: 2.4rem; text-align: right; }
+.download-entry-folder-btn, .history-entry-remove-btn {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 0;                                    /* label hidden, icon drawn instead */
+  color: transparent;
+  background-color: transparent;
+  border: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 22px 22px;
+}
+.download-entry-folder-btn {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a0ae' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'/%3E%3C/svg%3E");
+}
+.history-entry-remove-btn {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a0ae' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+}
+.download-entry-folder-btn:active, .history-entry-remove-btn:active { background-color: var(--ink-panel-hover); }
+
+/* ---- Manga page: Mihon-style details (cover + title header, flat info, flat chapter list, floating Resume button) --- */
+.manga-header { gap: 1rem; margin-bottom: 1.1rem; align-items: flex-end; }
+.manga-cover { width: 112px; height: 168px; border-radius: 10px; border: none; }
+.manga-title { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.manga-info-card { background: none; border: none; padding: 0; margin: 0 0 1rem; box-shadow: none; }
+.chapters-heading { font-size: 1rem; font-weight: 600; margin: 0; }
+.chapters-heading-row { margin-bottom: 0.4rem; }
+.chapter-list { gap: 0; }
+.chapter-row, .chapter-row:hover {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  padding: 0.65rem 0;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+.chapter-row:active { background: var(--ink-panel); }
+.chapter-row-num { display: none; }
+.chapter-row-title { font-size: 0.95rem; }
+.chapter-row:has(.chapter-row-badge--read:not([hidden])) .chapter-row-title-wrap { opacity: 0.5; }
+.chapter-row-badge { border: none; background: none; padding: 0; font-size: 0.72rem; color: var(--text-dim); }
+.chapter-row-badge--downloaded { color: var(--info); }
+.chapter-row-badge--read { color: var(--text-dim); background: none; border: none; }
+.chapter-row-actions { display: flex; align-items: center; gap: 0.1rem; }
+.chapter-read-btn { display: none !important; }       /* tapping the row opens the reader */
+.chapter-readstate-btn {
+  min-height: 36px;
+  padding: 0 0.5rem;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+}
+.chapter-row .chapter-download-btn {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 0;
+  color: transparent;
+  background-color: transparent;
+  border: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 22px 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a0ae' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14'/%3E%3C/svg%3E");
+}
+.chapter-row .chapter-download-btn:hover:not(:disabled), .chapter-row .chapter-download-btn:active:not(:disabled) { background-color: var(--ink-panel-hover); }
+.chapter-row .chapter-download-btn:disabled { opacity: 0.4; }
+/* The old full-width bottom bar becomes one floating "Start / Continue" button, like Mihon's Resume FAB. */
+.bottom-bar {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0 1rem 0.9rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+.bottom-bar > * { pointer-events: auto; }
+.bottom-bar-status:empty { display: none; }
+.bottom-bar-status { background: var(--ink-panel); border-radius: var(--radius); padding: 0.4rem 0.6rem; margin: 0; }
+.bottom-bar .bottom-bar-btn {
+  width: auto;
+  min-height: 56px;
+  padding: 0 1.3rem;
+  border-radius: 16px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Empty states (Favorites / Downloads / History): Mihon-style, no tinted card, just icon + text */
+.empty-state { background: none; border: none; color: var(--text-dim); padding: 3rem 1.5rem; }
+.empty-state svg { color: var(--text-dim); opacity: 0.8; }
+.site-item--pinned { background: var(--ink-panel-raised); border-color: var(--accent-dim); }
+
+/* ---- Loading bars: flat ------------------------------------------------------------------------------------------- */
+.preloader-mark span, .manga-progress-fill { box-shadow: none; background: var(--accent); }
+.manga-progress-bar { border-radius: 4px; }
+
+/* ---- Top bar: no divider under the search bar, compact titles selector -------------------------------------------- */
+.topbar { border-bottom: none; }
+@media (max-width: 899px) {
+  .title-mode-select { width: 4.4rem; max-width: 4.4rem; padding: 0 0.15rem; font-size: 0.75rem; }
+  .title-mode { gap: 0.25rem; }
+  .title-mode-count { width: 2.5rem; }
+  .search-button { margin-right: 0.35rem; }
+}
+
+/* ---- Settings: Mihon-style flat sections (accent headings, hairline between groups, full-width rows) -------------- */
+.settings-page { gap: 0; }
+.settings-card, .settings-card:hover {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.settings-card:last-child { border-bottom: none; }
+.settings-card-heading { font-size: 0.85rem; font-weight: 700; color: var(--accent-bright); margin-top: 0; }
+.settings-link, .settings-link:hover {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  padding: 0.7rem 0;
+  margin: 0;
+}
+.settings-link:active { background: var(--ink-panel); }
+.settings-link-icon { background: none; border: none; color: var(--text-dim); }
+.settings-link-arrow { color: var(--text-dim); }
+
+/* ---- Manga page fixes: cover fills its box; chapter title and actions share one line ------------------------------ */
+.manga-cover { padding: 0; }
+.chapter-row { flex-wrap: nowrap; align-items: center; }
+.chapter-row .chapter-row-title-wrap { flex: 1 1 0; min-width: 0; }
+.chapter-row .chapter-row-actions { flex: 0 0 auto; width: auto; margin: 0; }
+
+/* ==== Kotatsu / Material 3 layer (2026-12-08) ===========================================================================
+   Pill search bar, tonal cards, outlined chips, M3 switches, centred dialogs. Colours come from the :root block at the
+   top; this layer only changes shapes and layout. Reference: the Kotatsu screenshots (History, Explore, Downloads,
+   Details, Settings, dialogs). */
+:root {
+  --outline: #8d91a3;                 /* outlined chips / buttons / unchecked switch */
+  --primary-strong: #0b3fa3;          /* the floating Continue button and banners */
+  --on-primary-strong: #ffffff;
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+body { font-family: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif; }
+
+/* ---- Search bar: one pill, icon on the left, Titles selector on the right ----------------------------------------- */
+.search-form, .explore-search-form, .source-search-form {
+  align-items: center;
+  min-height: 56px;
+  padding: 0 0.6rem 0 0.3rem;
+  border-radius: 28px;
+  background: var(--ink-panel-raised);
+}
+.search-form:focus-within, .explore-search-form:focus-within, .source-search-form:focus-within { box-shadow: 0 0 0 2px var(--accent-dim); }
+.search-form .search-input, .explore-search-form .search-input, .source-search-form .search-input {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 56px;
+  padding-left: 0.2rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 1.02rem;
+}
+.search-button, .search-button:hover, .search-button:active {
+  order: 0;
+  flex: 0 0 48px;
+  width: 48px;
+  min-height: 48px;
+  margin: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  background-size: 24px 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7cadb' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E");
+}
+.search-button:hover, .search-button:active { background-color: rgba(255, 255, 255, 0.08); }
+.title-mode { order: 2; }
+.title-mode-select, .title-mode-count, .title-mode--on .title-mode-select, .title-mode--on .title-mode-count {
+  min-height: 40px;
+  background: transparent;
+  border: none;
+  color: var(--accent-bright);
+}
+
+/* ---- Buttons: pills; ghost = outlined, primary = filled periwinkle ------------------------------------------------- */
+.btn, .btn--primary, .btn--ghost, .btn--danger, .btn--favorite, .btn--favorite-active, .edit-pill, .explore-quick-btn { border-radius: 999px; }
+.btn--ghost, .btn--favorite { background-color: transparent; border: 1px solid var(--outline); color: var(--accent-bright); font-weight: 500; }
+.btn--ghost:hover:not(:disabled), .btn--favorite:hover:not(:disabled) { background-color: rgba(174, 188, 255, 0.1); border-color: var(--outline); }
+/* icon-only buttons are ghost buttons too: keep their drawn icon, no outline */
+.download-entry-folder-btn, .history-entry-remove-btn, .download-entry-folder-btn:hover, .history-entry-remove-btn:hover { border: none; border-radius: 50%; }
+.download-entry-folder-btn:hover, .history-entry-remove-btn:hover { background-color: rgba(255, 255, 255, 0.08); }
+.btn--favorite-active, .btn--favorite-active:hover:not(:disabled) { background: var(--accent-dim); border-color: transparent; color: var(--accent-bright); }
+.edit-pill { border: none; background: none; color: var(--accent-bright); font-weight: 500; }
+.edit-pill:hover { background: rgba(174, 188, 255, 0.1); border: none; }
+
+/* ---- Chips: outlined, 12px corners ---------------------------------------------------------------------------------- */
+.chip { background: transparent; border: 1px solid var(--outline); color: var(--text); border-radius: 12px; }
+.chip--active { background: var(--accent-dim); border-color: transparent; color: var(--text); }
+
+/* ---- Bottom navigation: bigger indigo pill behind the active icon, bold active label ------------------------------- */
+.tabbar { background: var(--ink-panel-raised); }
+.tabbar-link--active .tabbar-label { color: var(--text); font-weight: 700; }
+@media (max-width: 899px) {
+  .tabbar-link--active svg { background: #3b4066; color: #dde1ff; }
+}
+
+/* ---- Cover grid: title UNDER the cover (not on it), two lines max -------------------------------------------------- */
+.card::after { display: none; }
+.card .card-title {
+  position: static;
+  padding: 0.4rem 0.1rem 0;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-shadow: none;
+  pointer-events: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-cover, .card .card-cover { border-radius: 16px; }
+.tile-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 1rem 0.7rem; }
+
+/* ---- Explore: section headings, rounded source icons, 2x2 shortcut pills (phone only) ------------------------------ */
+.explore-section-heading h2 { font-size: 1.15rem; font-weight: 500; }
+.source-tile-logo { border-radius: 18px; }
+.source-tile-name { font-size: 0.9rem; }
+.explore-quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0 0 1.4rem; }
+.explore-quick-btn, .explore-quick-btn:hover {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0 1.1rem;
+  background: var(--ink-panel-raised);
+  border: none;
+  color: var(--accent-bright);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.explore-quick-btn:active { background: var(--ink-panel-hover); }
+.explore-quick-btn svg { flex: 0 0 auto; }
+/* Desktop keeps the shortcut buttons too: Search / Favorites are no longer in the sidebar, so Explore is where they live. */
+
+/* ---- Downloads: one tonal card per manga ---------------------------------------------------------------------------- */
+.downloads-list { gap: 0.75rem; }
+.download-entry, .download-entry:hover { background: var(--ink-panel-raised); border-radius: 24px; padding: 0.9rem 1rem; }
+.download-entry-cover { width: 64px; height: 88px; border-radius: 12px; }
+.download-entry-title { font-size: 1rem; font-weight: 500; }
+.download-entry .manga-progress-bar { height: 8px; border-radius: 4px; background: var(--ink); }
+.download-entry .manga-progress-pct { font-size: 1rem; font-weight: 500; color: var(--text); }
+
+/* ---- Manga details: light large title, outlined Favorite pill, tonal info card, deep-blue Continue button ------------ */
+.manga-title { font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
+.btn--favorite { min-height: 44px; padding: 0 1.2rem; }
+.manga-info-card { background: var(--ink-panel-raised); border-radius: 20px; padding: 0.9rem 1.25rem; }
+.manga-info-row { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.4rem 0; }
+.manga-info-label { flex: 0 0 6.5rem; color: var(--text); font-weight: 500; }
+.manga-info-icon { display: none; }
+.manga-info-value { color: var(--text-dim); min-width: 0; overflow-wrap: anywhere; }
+.bottom-bar .bottom-bar-btn.btn--primary,
+.bottom-bar .bottom-bar-btn.btn--primary:hover:not(:disabled),
+.bottom-bar .bottom-bar-btn.btn--primary:active:not(:disabled) {
+  background: var(--primary-strong);
+  color: var(--on-primary-strong);
+  border-radius: 20px;
+  min-height: 56px;
+  padding: 0 1.5rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* ---- Settings: roomier rows, calmer headings ------------------------------------------------------------------------ */
+.page-heading { font-size: 1.5rem; font-weight: 400; }
+.settings-card-heading { font-weight: 500; letter-spacing: 0; }
+.settings-link, .settings-link:hover { padding: 0.9rem 0.25rem; gap: 1rem; }
+.settings-link-text strong { font-size: 1rem; font-weight: 500; }
+.settings-link-text small { font-size: 0.9rem; color: var(--text-dim); }
+
+/* ---- Switch: Material 3 (outlined thumb when off, big dark thumb on a periwinkle track when on) --------------------- */
+.switch { width: 52px; height: 32px; }
+.switch-track { background: #2c3040; border: 2px solid var(--outline); box-sizing: border-box; }
+.switch-track::before {
+  width: 16px;
+  height: 16px;
+  left: 4px;
+  top: 6px;
+  background: var(--outline);
+  transition: transform 0.15s, width 0.15s, height 0.15s, left 0.15s, top 0.15s;
+}
+.switch input:checked + .switch-track { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + .switch-track::before { width: 24px; height: 24px; left: 2px; top: 2px; transform: translateX(20px); background: #0f2a6b; }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Dialogs: centred, 28px corners, text-only actions ------------------------------------------------------------- */
+.modal-overlay { align-items: center; justify-content: center; padding: 1.5rem; background: rgba(0, 0, 0, 0.6); }
+.modal-panel {
+  width: 100%;
+  max-width: 420px;
+  border: none;
+  border-radius: 28px;
+  background: var(--ink-panel-raised);
+  padding: 1.5rem 1.5rem 1rem;
+  gap: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: none;
+}
+.modal-panel::after { display: none; }                        /* the phone grab handle belongs to bottom sheets, not dialogs */
+.modal-title { font-size: 1.5rem; font-weight: 400; }
+.modal-radio-row input[type="radio"] { accent-color: var(--accent); }
+.modal-actions .btn, .modal-actions .btn--primary, .modal-actions .btn--ghost,
+.modal-actions .btn:hover:not(:disabled), .modal-actions .btn--primary:hover:not(:disabled) {
+  background: none;
+  border: none;
+  color: var(--accent-bright);
+  min-height: 40px;
+  padding: 0 0.9rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+.modal-actions .btn:hover:not(:disabled) { background: rgba(174, 188, 255, 0.1); }
+.modal-actions .btn:disabled { color: var(--text-dim); opacity: 0.5; }
+
+/* ---- Menus (the three-dot popups): plain text rows on a tonal card ------------------------------------------------- */
+.menu-dropdown { background: var(--ink-panel-raised); border: none; border-radius: 12px; padding: 0.5rem 0; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); }
+.menu-item { padding: 0.85rem 1.5rem; border-radius: 0; font-size: 1.02rem; }
+
+/* ---- Empty states: line mascot, big light heading, one hint line --------------------------------------------------- */
+.empty-state strong { font-size: 1.5rem; font-weight: 400; }
+.empty-state svg.mascot { width: 190px; height: auto; color: var(--text); opacity: 1; }
+.empty-state .mascot-accent { fill: var(--accent); stroke: none; }
+
+
+/* ---- Details fixes (2026-12-08): info values sit next to their labels; row actions stay quiet text/icon buttons ----- */
+.manga-info-row { justify-content: flex-start; border-bottom: none; font-size: 0.95rem; }
+.manga-info-label { flex: 0 0 6.5rem; color: var(--text); font-weight: 500; }
+.manga-info-value { text-align: left; font-weight: 400; color: var(--text-dim); flex: 1 1 auto; }
+.chapter-readstate-btn, .chapter-readstate-btn:hover:not(:disabled) {
+  border: none;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+.chapter-readstate-btn:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.08); }
+.chapter-row .chapter-download-btn, .chapter-row .chapter-download-btn:hover:not(:disabled) { border-radius: 50%; border: none; }
+
+/* ---- Details page v2 (2026-12-08): Kotatsu top bar, description, tag chips; "Mark read" removed -------------------- */
+.chapter-readstate-btn, .chapter-row .chapter-readstate-btn { display: none !important; }
+.manga-topbar { display: flex; align-items: center; gap: 0.25rem; padding: 0.5rem 0.5rem; min-height: 64px; background: var(--ink); position: sticky; top: 0; z-index: 20; }
+.manga-topbar .back-icon-btn, .manga-topbar .icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; padding: 0; border: none; border-radius: 50%;
+  background: transparent; color: var(--text); font-size: 0; cursor: pointer;
+}
+.manga-topbar .back-icon-btn:hover, .manga-topbar .icon-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.manga-topbar .back-icon-btn:active, .manga-topbar .icon-btn:active { background: rgba(255, 255, 255, 0.14); }
+.manga-topbar svg { display: block; }
+.manga-topbar-title {
+  flex: 1 1 auto; min-width: 0; margin: 0 0.25rem; font-size: 1.35rem; font-weight: 400; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transform: translateY(6px); transition: opacity 0.15s, transform 0.15s;
+}
+.manga-topbar-title.is-visible { opacity: 1; transform: none; }
+.manga-topbar-icons { display: flex; align-items: center; margin-left: auto; }
+.manga-topbar-title:not(.is-visible) + .manga-topbar-icons { margin-left: auto; }
+.manga-topbar .menu-wrap { position: relative; }
+.manga-info-value--link { color: var(--accent-bright); }
+
+.manga-desc-section { margin: 0 0 1.25rem; }
+.manga-desc-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 0.5rem; }
+.manga-desc-heading { margin: 0; font-size: 1rem; font-weight: 500; color: var(--text); }
+.manga-desc-more { background: none; border: none; padding: 0.25rem 0.1rem; color: var(--accent-bright); font: inherit; font-weight: 500; cursor: pointer; }
+.manga-desc { margin: 0; color: var(--text); font-size: 0.98rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.manga-desc--clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.manga-genres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.manga-genres:empty { display: none; }
+.manga-genre { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.9rem; font-size: 0.95rem; text-decoration: none; }
+.manga-genre:hover { background: rgba(174, 188, 255, 0.1); }
+
+/* ---- History v2 (2026-12-08): pill search, day headers, cover grid with title underneath ----------------------------- */
+.history-page { padding: 0.75rem 1rem 6rem; max-width: 900px; margin: 0 auto; }
+.history-search {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 56px; padding: 0 0.5rem 0 1rem;
+  border-radius: 28px; background: var(--ink-panel-raised); color: var(--text-dim);
+}
+.history-search:focus-within { box-shadow: 0 0 0 2px var(--accent-dim); }
+.history-search input { flex: 1 1 auto; min-width: 0; min-height: 56px; background: transparent; border: none; outline: none; color: var(--text); font-size: 1.02rem; }
+.history-menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: none; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.history-menu-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.history-day { margin: 1.4rem 0 0.7rem; font-size: 1rem; font-weight: 500; color: var(--text); }
+.history-grid { margin: 0; }
+.history-card { position: relative; }
+.history-card-link { display: block; color: inherit; text-decoration: none; }
+.history-card .card-cover { aspect-ratio: 2 / 3; width: 100%; overflow: hidden; }
+.history-card .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.history-card-remove {
+  position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; padding: 0; border: none; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; background: rgba(16, 19, 28, 0.78); color: #fff; cursor: pointer;
+  opacity: 0; transition: opacity 0.12s;
+}
+.history-card:hover .history-card-remove, .history-card:focus-within .history-card-remove { opacity: 1; }
+@media (hover: none), (max-width: 899px) { .history-card-remove { opacity: 1; } }
+@media (max-width: 899px) { body:has(.history-page) .topbar { display: none; } }
+.history-card .card-cover-title { display: none; }
+.history-card .card-cover { position: relative; }
+.history-pct {
+  position: absolute; right: 6px; bottom: 6px; width: 44px; height: 44px; border-radius: 50%; box-sizing: border-box;
+  background: conic-gradient(from 0deg, var(--accent, #8fb4ff) 0 calc(var(--p, 0) * 1%), rgba(255, 255, 255, 0.28) 0 100%);
+  display: grid; place-items: center; pointer-events: none; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.history-pct > span {
+  width: 36px; height: 36px; border-radius: 50%; background: rgba(16, 19, 28, 0.92); color: #fff;
+  display: grid; place-items: center; text-align: center; white-space: nowrap; overflow: hidden;
+  font: 600 12px/1 system-ui, sans-serif; letter-spacing: -0.02em;
+}
+.history-pct[data-len="3"] > span { font-size: 10px; }
+
+/* ---- History selection mode (long-press), Kotatsu style --------------------------------------------------------------- */
+.history-card { display: block; color: inherit; text-decoration: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.history-card .card-cover { position: relative; }
+.history-card .card-title { font-weight: 500; }
+.history-check {
+  position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+  background: var(--accent); color: #0f2a6b; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.history-card.is-selected .history-check { display: inline-flex; }
+.history-card.is-selected .card-cover { outline: 3px solid var(--accent); outline-offset: -3px; filter: brightness(0.7); }
+.history-selbar {
+  display: flex; align-items: center; gap: 0.15rem; min-height: 56px; padding: 0 0.4rem 0 0.25rem;
+  border-radius: 28px; background: var(--accent-dim); color: var(--text);
+}
+.history-selbar[hidden] { display: none; }
+.hsel-count { flex: 1 1 auto; margin-left: 0.4rem; font-size: 1.1rem; font-weight: 500; }
+.hsel-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: none; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.hsel-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.hsel-btn:active { background: rgba(255, 255, 255, 0.18); }
+.history-page .history-search[hidden] { display: none; }
+body.history-selecting .history-page { padding-top: 0.75rem; }
+
+/* ---- Phone cover grid: three across, Kotatsu-sized ------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .tile-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 1rem 0.9rem; }
+  .card-cover, .card .card-cover { border-radius: 12px; }
+  .card .card-title { font-size: 0.85rem; }
+  .history-pct { right: 5px; bottom: 5px; width: 38px; height: 38px; }
+  .history-pct > span { width: 31px; height: 31px; font-size: 10.5px; }
+  .history-pct[data-len="3"] > span { font-size: 9px; }
+  .history-check { right: 5px; bottom: 5px; width: 26px; height: 26px; }
+}
+
+/* ---- Storage locations (Settings) ------------------------------------------------------------------------------------ */
+.location-list { list-style: none; margin: 0.5rem 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.location-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.5rem 0.6rem 0.75rem; border-radius: 16px; background: rgba(255, 255, 255, 0.04); }
+.location-row.is-preferred { background: var(--accent-dim); }
+.location-row.is-missing { opacity: 0.6; }
+.location-radio { flex: 0 0 auto; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--muted, #9aa3b5); background: transparent; cursor: pointer; position: relative; }
+.location-radio[aria-checked="true"] { border-color: var(--accent); }
+.location-radio[aria-checked="true"]::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+.location-radio:disabled:not([aria-checked="true"]) { cursor: not-allowed; }
+.location-text { flex: 1 1 auto; min-width: 0; }
+.location-path { font-weight: 500; overflow-wrap: anywhere; }
+.location-sub { font-size: 0.85rem; color: var(--muted, #9aa3b5); margin-top: 2px; }
+.location-remove { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: none; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.location-remove:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ---- Hold + drag to reorder (Explore sources; reorder.js) -------------------------------------------------------- */
+.source-tile { position: relative; -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.source-tile img, .source-tile svg { -webkit-user-drag: none; }
+.source-tile.reorder-pressing { transform: scale(0.93); transition: transform 0.15s ease; }
+.source-tile.reorder-origin { opacity: 0.25; }
+.reorder-ghost {
+  position: fixed !important;
+  z-index: 1000;
+  margin: 0;
+  pointer-events: none !important;
+  transform: scale(1.12);
+  opacity: 0.96;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+  transition: none;
+}
+body.is-reordering, body.is-reordering * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.source-tile-pin {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #0b1220;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.source-tile-pin:hover, .source-tile-pin:focus-visible { background: var(--accent-bright); }
+.reorder-hint[hidden] { display: none; }
+
+/* ---- Home: pinned titles (hold + drag) ---- */
+.history-card { position: relative; -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.history-card.reorder-pressing { transform: scale(0.95); transition: transform 0.15s ease; }
+.history-card.reorder-origin { opacity: 0.25; }
+.history-card .source-tile-pin { top: 4px; right: 4px; }
+.history-pin-slot { display: none; align-items: center; justify-content: center; min-height: 140px; border: 2px dashed var(--accent); border-radius: 12px; color: var(--muted, #9aa3b5); font-size: 0.85rem; text-align: center; padding: 8px; }
+body.is-reordering .history-pin-slot { display: flex; }
+.history-pinned:not(:has(.history-card)) { display: none; }
+body.is-reordering .history-pinned { display: block !important; }
+
+/* ---- Pinned order on Local storage, Downloads, Favorites (pins.js) ---- */
+.pin-item { position: relative; -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.pin-item img { -webkit-user-drag: none; }
+.pin-item.reorder-pressing { transform: scale(0.96); transition: transform 0.15s ease; }
+.pin-item.reorder-origin { opacity: 0.25; }
+.pin-item > .list-pin { top: 6px; right: 6px; }
+.q-card.pin-item > .list-pin { top: 10px; right: 10px; }
+
+/* ---- Desktop: content sits next to the sidebar instead of floating in the middle of the window (2026-12-09) ------------
+   The pages are centred with `margin: 0 auto` and a max-width, which left ~170px of dead space beside the sidebar.
+   Explore also had the sidebar offset twice (body padding AND .app-main margin). Left-align and drop the double offset. */
+@media (min-width: 900px) {
+  :root { --content-max: 1400px; }
+  body.has-sidebar .app-main { margin-left: 0; }
+  /* The search bar's own `margin: auto` (style.css) was centring it; make it fill the same column as the content below. */
+  body.has-sidebar .topbar--home { justify-content: flex-start; max-width: var(--content-max); margin: 0; padding-left: 1.75rem; padding-right: 1.75rem; box-sizing: border-box; }
+  body.has-sidebar .topbar--home .explore-search-form { flex: 1 1 auto; max-width: none; margin: 0; }
+  body.has-sidebar .rows, body.has-sidebar .history-page, body.has-sidebar .explore-page,
+  body.has-sidebar .source-page { max-width: var(--content-max); }
+  body.has-sidebar .downloads-page { max-width: var(--content-max); padding-left: 1.75rem; padding-right: 1.75rem; }
+  body.has-sidebar .downloads-heading { font-size: 34px; font-weight: 400; margin: 18px 0 26px; }
+  body.has-sidebar .downloads-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  /* Downloads: wide cards sit in two columns instead of stretching across the whole window */
+  body.has-sidebar #active, body.has-sidebar #done { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 0 16px; align-items: start; }
+  body.has-sidebar #active > *, body.has-sidebar #done > * { min-width: 0; }
+  body.has-sidebar #active > .dl-section, body.has-sidebar #done > .dl-section { grid-column: 1 / -1; }
+  /* Local storage: bigger covers, filling the width */
+  body.has-sidebar #downloads-list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; }
+  body.has-sidebar .rows, body.has-sidebar .history-page, body.has-sidebar .explore-page,
+  body.has-sidebar .downloads-page, body.has-sidebar .source-page, body.has-sidebar .manga-page,
+  body.has-sidebar .settings-page, body.has-sidebar .manage-page { margin-left: 0; margin-right: auto; }
+  body.has-sidebar .history-page, body.has-sidebar .explore-page { padding-left: 1.75rem; padding-right: 1.75rem; }
+
+  /* Collapsible sidebar: icons only, 72px wide */
+  .sidebar { transition: width 0.18s ease; }
+  body.has-sidebar { transition: padding-left 0.18s ease; }
+  body.sidebar-collapsed .sidebar { width: 72px; padding-left: 0.5rem; padding-right: 0.5rem; }
+  body.sidebar-collapsed .sidebar-link { justify-content: center; padding: 0.7rem 0; }
+  body.sidebar-collapsed .sidebar-link span { display: none; }
+  body.sidebar-collapsed.has-sidebar { padding-left: 72px; }
+  body.sidebar-collapsed.has-sidebar .bottom-bar { left: 72px; }
+  body.sidebar-collapsed.has-sidebar .preloader { left: 72px; }
+}
+.sidebar-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 0 0 0.2rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; }
+.sidebar-toggle:hover { background: var(--ink-panel-hover); }
+body.sidebar-collapsed .sidebar-toggle { margin: 0 auto; }
+
+/* ---- Downloads palette everywhere: tonal grey cards, lavender chips, light-blue accent ---- */
+.chip--active { background: var(--chip); border-color: transparent; color: var(--chip-fg); }
+.sidebar-link--active { background: var(--accent-dim); box-shadow: none; color: var(--text); }
+.sidebar { border-right: none; }
+.q-card { cursor: pointer; }
+.q-card .q-list, .q-card .q-actions { cursor: default; }
+

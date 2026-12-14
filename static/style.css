@@ -1,0 +1,2553 @@
+:root {
+  --ink: #0f1013;
+  --ink-panel: #181a1f;
+  --ink-panel-raised: #20232a;
+  --ink-panel-hover: #2c2342;
+  --hairline: #2b2f38;
+  --hairline-bright: #4a3d68;
+  --text: #f4f1fb;
+  --text-dim: #98a0ae;
+
+  /* Dual-tone accent: warm coral -> hot pink, used together for gradients
+     on primary actions, progress fills, and the wordmark, instead of the
+     old single flat orange -- this is the main lever for "vibrant" vs.
+     "bland" across the whole app. */
+  --accent: #5c9aff;
+  --accent-dim: #6e2740;
+  --accent-bright: #86b4ff;
+  --accent2: #5c9aff;
+  --accent-gradient: linear-gradient(#5c9aff, #5c9aff);
+  --accent-gradient-soft: linear-gradient(rgba(92, 154, 255, 0.16), rgba(92, 154, 255, 0.16));
+
+  /* Secondary accent, used for "read"/success-flavored states (badges,
+     favorited hearts) so those don't just reuse the primary action color. */
+  --info: #4fd6c4;
+  --info-dim: #1a4a44;
+
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+  --shadow-accent: 0 6px 22px rgba(92, 154, 255, 0.4);
+  --shadow-glow: 0 0 0 1px rgba(92, 154, 255, 0.25), 0 8px 30px rgba(92, 154, 255, 0.22);
+  --ease: cubic-bezier(0.22, 0.68, 0, 1);
+}
+
+/*
+ * Several elements below (.modal-overlay, .menu-dropdown, .modal-more-panel,
+ * etc.) set their own `display` unconditionally, at the same CSS specificity
+ * as the browser's built-in `[hidden] { display: none }` rule -- and author
+ * stylesheets always beat the user-agent stylesheet at equal specificity, so
+ * those elements never actually hid when JS set `.hidden = true`. This one
+ * rule fixes all of them (and any future one) at once, instead of adding a
+ * `.foo[hidden] { display: none }` override per element.
+ */
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--ink);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+/* Fixed so it doesn't scroll/repeat with content -- two soft, low-opacity
+   color pools anchored top-left and bottom-right give every page a bit of
+   depth instead of a flat black fill, without affecting legibility or
+   contrast of anything drawn on top of it. */
+body {
+  background-image:
+    radial-gradient(60vw 60vh at 8% -8%, rgba(92, 154, 255, 0.10), transparent 60%),
+    radial-gradient(55vw 55vh at 100% 10%, rgba(92, 154, 255, 0.09), transparent 60%),
+    radial-gradient(50vw 50vh at 15% 100%, rgba(79, 214, 196, 0.06), transparent 60%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  padding-bottom: 4rem;
+}
+
+/* Consistent, visible keyboard-focus ring on every interactive element --
+   mouse/touch users never see it (only :focus-visible triggers it), so
+   this is pure accessibility + polish with no visual cost day-to-day. */
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.15rem 1.75rem;
+  background: rgba(12, 10, 19, 0.82);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent-gradient);
+  opacity: 0.55;
+}
+
+.wordmark {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wordmark::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-right: 0.5em;
+  vertical-align: -0.15em;
+  background: var(--accent-gradient);
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(92, 154, 255, 0.55);
+}
+
+.search-form {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  max-width: 640px;
+  gap: 0.5rem;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.95rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent-bright);
+  background: var(--ink-panel-raised);
+  box-shadow: 0 0 0 3px rgba(92, 154, 255, 0.22);
+}
+
+.search-button {
+  background: var(--accent-gradient);
+  color: #17101c;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.3rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-accent);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+}
+
+.search-button:hover {
+  filter: brightness(1.1) saturate(1.15);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px rgba(92, 154, 255, 0.4);
+}
+
+.search-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(224, 85, 63, 0.35);
+  filter: brightness(0.97);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 2rem;
+  gap: 2.75rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hint {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  margin-top: 2rem;
+}
+
+.site-row {
+  min-height: 210px;
+  /* Each row fades/slides in as it's added to the DOM (the horizontal
+     batch-reveal + per-site loading already staggers this naturally) --
+     a small, purely-CSS entrance so results never just pop in flatly. */
+  animation: row-in 0.4s var(--ease) both;
+}
+
+.site-row-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.site-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 8px rgba(92, 154, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.site-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.site-status {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.site-track-wrap {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+  border-radius: var(--radius);
+}
+
+.site-track {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 0.4rem;
+}
+
+.card {
+  flex: 0 0 auto;
+  width: 130px;
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  animation: card-in 0.35s var(--ease) both;
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-cover {
+  width: 130px;
+  height: 180px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--ink-panel-raised), var(--ink-panel));
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.55rem;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.18s, transform 0.18s var(--ease), box-shadow 0.18s;
+}
+
+.card:hover .card-cover {
+  border-color: transparent;
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: var(--shadow-glow), var(--shadow-md);
+}
+
+.card-cover img {
+  transition: transform 0.4s var(--ease);
+}
+
+.card:hover .card-cover img {
+  transform: scale(1.06);
+}
+
+.card-cover-title {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-title {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Card whose thumbnail lookup hasn't resolved (or failed) yet -- clicking
+   into it is briefly held back so the manga page doesn't open before we
+   know as much as we're going to about its cover. See fetchThumbnailLazily
+   in app.js, which clears this once the lookup settles either way. */
+.card-pending {
+  cursor: progress;
+}
+
+.card-pending .card-cover {
+  opacity: 0.75;
+}
+
+/* The "Titles" selector (static/titles.js): how many titles a search tries --
+   As typed / + Alt titles / Custom (plus a count box). It sits inside the
+   search form, after the Search button. */
+.title-mode {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.title-mode-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.title-mode-caption {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.title-mode-select,
+.title-mode-count {
+  color-scheme: dark;
+  background: var(--ink-panel);
+  color: var(--text);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  font-size: 0.82rem;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.title-mode-select {
+  cursor: pointer;
+}
+
+.title-mode-count {
+  width: 3.6rem;
+  text-align: center;
+}
+
+.title-mode-select:hover,
+.title-mode-count:hover {
+  border-color: var(--accent);
+}
+
+.title-mode-select:focus,
+.title-mode-count:focus {
+  outline: none;
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(92, 154, 255, 0.22);
+}
+
+/* Anything but "As typed" is tinted, so it's obvious a search will take
+   longer than usual. */
+.title-mode--on .title-mode-select,
+.title-mode--on .title-mode-count {
+  background: var(--accent-gradient-soft);
+  border-color: var(--accent);
+}
+
+/* What the last search actually tried ("Searched under 3 titles: ...", or why
+   it only tried the typed one). Under the topbar on the Search page, lined up
+   with the rows below it; inline above the status line on a source page. */
+.title-mode-note {
+  width: calc(100% - 4rem);
+  max-width: 1136px;
+  margin: 1rem auto 0;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+  background: var(--accent-gradient-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent-bright);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.title-mode-note--warn {
+  color: var(--text);
+  background: rgba(92, 154, 255, 0.1);
+  border-left-color: var(--accent);
+}
+
+.title-mode-note--inline {
+  width: auto;
+  max-width: none;
+  margin: 0 0 1rem;
+}
+
+.h-sentinel {
+  flex: 0 0 1px;
+  align-self: stretch;
+}
+
+.v-sentinel {
+  height: 1px;
+}
+
+.empty-note,
+.error-note {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
+}
+
+.error-note {
+  color: var(--accent);
+}
+
+.skeleton-track {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.skeleton-card {
+  flex: 0 0 auto;
+  width: 130px;
+  height: 180px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--ink-panel) 25%, var(--ink-panel-raised) 50%, var(--ink-panel) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-card {
+    animation: none;
+  }
+  .card-cover {
+    transition: none;
+  }
+  .site-row,
+  .card {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* /manga page                                                         */
+/* ------------------------------------------------------------------ */
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+.back-link {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+.chapter-row-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.chapter-row-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6fe3a8;
+  background: rgba(111, 227, 168, 0.13);
+  border: 1px solid rgba(111, 227, 168, 0.4);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  white-space: nowrap;
+}
+
+.manga-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.manga-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.manga-progress-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.manga-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-gradient);
+  border-radius: inherit;
+  transition: width 0.2s ease;
+}
+
+.manga-progress-pct {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  min-width: 2.5rem;
+  text-align: right;
+}
+
+/* ------------------------------------------------------------------ */
+/* /downloads page                                                     */
+/* ------------------------------------------------------------------ */
+
+.downloads-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.downloads-heading {
+  font-size: 1.4rem;
+  margin: 0 0 1.25rem;
+}
+
+.downloads-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.download-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.15s;
+}
+
+.download-entry:hover {
+  border-color: var(--accent);
+}
+
+.download-entry-cover {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 58px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--ink-panel-raised), var(--ink-panel));
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.download-entry-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.download-entry-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.download-entry-title {
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.download-entry-meta {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.download-entry-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.download-entry-progress .manga-progress-bar {
+  height: 4px;
+}
+
+.download-entry-progress .manga-progress-pct {
+  font-size: 0.72rem;
+  min-width: 2rem;
+}
+
+.manga-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.75rem 1.75rem 2rem;
+}
+
+.manga-header {
+  display: flex;
+  gap: 1.75rem;
+  margin-bottom: 2.75rem;
+}
+
+.manga-cover {
+  flex: 0 0 auto;
+  width: 160px;
+  height: 220px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--ink-panel-raised), var(--ink-panel));
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.7rem;
+  overflow: hidden;
+}
+
+.manga-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.manga-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: center;
+  min-width: 0;
+}
+
+.manga-title {
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.manga-site {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.manga-source-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+  width: fit-content;
+}
+
+.manga-source-link:hover {
+  text-decoration: underline;
+}
+
+.chapters-heading {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.chapter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chapter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s, background 0.15s;
+}
+
+.chapter-row:hover {
+  border-color: var(--hairline-bright);
+  border-left-color: var(--accent-bright);
+  background: var(--ink-panel-hover);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(2px);
+}
+
+.chapter-row-title {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.chapter-download-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--accent-gradient);
+  color: #17101c;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-accent);
+  transition: filter 0.15s, transform 0.12s, box-shadow 0.12s;
+}
+
+.chapter-download-btn::before {
+  content: "\2B07";
+  font-size: 0.8rem;
+}
+
+.chapter-download-btn:hover:not(:disabled) {
+  filter: brightness(1.12) saturate(1.15);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(92, 154, 255, 0.4);
+}
+
+.chapter-download-btn:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.97);
+}
+
+.chapter-download-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.chapter-download-btn--error {
+  background: var(--accent-dim);
+  color: var(--text);
+}
+
+.batch-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.25rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.batch-heading {
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--text);
+}
+
+.batch-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.batch-option input[type="radio"] {
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.batch-number-input {
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.2rem 0.4rem;
+  font-size: 0.85rem;
+  width: 4.5em;
+}
+
+select.batch-number-input {
+  width: auto;
+}
+
+.batch-preview {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  margin: 0.15rem 0 0;
+}
+
+.batch-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared buttons / chips -- bigger, clearer, consistent everywhere    */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s, border-color 0.15s, background 0.15s, transform 0.12s, box-shadow 0.12s;
+}
+
+.btn--primary {
+  background: var(--accent-gradient);
+  color: #17101c;
+  box-shadow: var(--shadow-accent);
+}
+
+.btn--primary:hover:not(:disabled) {
+  filter: brightness(1.1) saturate(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px rgba(92, 154, 255, 0.4);
+}
+
+.btn--primary:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.97);
+  box-shadow: 0 2px 8px rgba(224, 85, 63, 0.35);
+}
+
+.btn--ghost {
+  background: var(--ink-panel-raised);
+  color: var(--text);
+  border-color: var(--hairline);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--ghost:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+/* "Favorite this" -- the pill button under the manga title. Starts as a
+   plain outline (matches Kotatsu's own unfavorited state); once toggled
+   on it fills solid with the accent gradient and the heart glyph swaps
+   to filled (see paintFavoriteState() in manga.js). */
+.btn--favorite {
+  background: var(--ink-panel-raised);
+  color: var(--text);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: border-color 0.15s, background 0.2s, color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.btn--favorite:hover:not(:disabled) {
+  border-color: var(--accent-bright);
+  transform: translateY(-1px);
+}
+
+.btn--favorite .favorite-heart {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.btn--favorite-active {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #1a1020;
+  box-shadow: var(--shadow-accent);
+}
+
+.btn--favorite-active:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn--sm {
+  font-size: 0.78rem;
+  padding: 0.4rem 0.75rem;
+}
+
+.btn--lg {
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.btn--error {
+  background: var(--accent-dim);
+  color: var(--text);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link-btn:hover {
+  filter: brightness(1.15);
+}
+
+.chip {
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--accent-bright);
+}
+
+.chip--active {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #17101c;
+}
+
+.batch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.hint--tight {
+  margin-top: 0.2rem;
+}
+
+.offline-banner {
+  max-width: 900px;
+  margin: 0.75rem auto 0;
+  padding: 0.6rem 1rem;
+  background: rgba(224, 85, 63, 0.12);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.back-link--active {
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Manga page refinements                                              */
+/* ------------------------------------------------------------------ */
+
+.manga-header-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.chapters-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.chapters-heading {
+  margin: 0;
+}
+
+.chapter-row {
+  padding: 1rem 1.2rem;
+  gap: 1rem;
+}
+
+.chapter-row-num {
+  flex: 0 0 auto;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 2.6rem;
+}
+
+.chapter-row-title {
+  font-size: 0.98rem;
+}
+
+.chapter-row-badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.chapter-row-badge--read {
+  color: var(--info);
+  background: rgba(79, 214, 196, 0.13);
+  border-color: rgba(79, 214, 196, 0.4);
+}
+
+.chapter-row-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.batch-panel {
+  padding: 1.25rem 1.4rem;
+  gap: 0.8rem;
+}
+
+.batch-heading {
+  font-size: 1.05rem;
+}
+
+.batch-actions {
+  align-items: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Downloads page refinements                                          */
+/* ------------------------------------------------------------------ */
+
+.downloads-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.75rem;
+}
+
+.downloads-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.downloads-heading {
+  margin: 0;
+}
+
+.download-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.download-entry:hover {
+  border-color: transparent;
+  background: var(--ink-panel-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+
+.download-entry-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* /settings page                                                      */
+/* ------------------------------------------------------------------ */
+
+.settings-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-heading {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.settings-card {
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color 0.15s ease;
+}
+
+.settings-card:hover {
+  border-color: var(--accent-bright);
+  box-shadow: var(--shadow-glow);
+}
+
+.settings-card-heading {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.settings-label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-top: 0.4rem;
+}
+
+.settings-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.settings-input {
+  flex: 1;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: monospace;
+}
+
+.settings-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.settings-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+}
+
+.settings-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 7rem;
+  line-height: 1.4;
+}
+
+.training-promoted-list {
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.training-promoted-item {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-family: monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Explore page                                                        */
+/* ------------------------------------------------------------------ */
+
+.explore-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem 2.5rem;
+}
+
+.explore-search-form {
+  max-width: none;
+  margin-bottom: 1.5rem;
+}
+
+.explore-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 2.5rem;
+}
+
+.explore-quick-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.explore-quick-btn:hover {
+  border-color: transparent;
+  background: var(--ink-panel-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+
+.explore-quick-icon {
+  font-size: 1.05rem;
+}
+
+.explore-section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.explore-section-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.source-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--text);
+  text-align: center;
+}
+
+.source-tile-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #17101c;
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s var(--ease), box-shadow 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.source-tile-logo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  background: var(--ink-panel-raised);
+}
+
+.source-tile:hover .source-tile-logo {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: var(--shadow-md);
+}
+
+.source-tile-name {
+  font-size: 0.8rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 6px;               /* breathing room left and right so long names never touch the neighbouring tile */
+  overflow-wrap: anywhere;      /* a long single-word name wraps instead of spilling over */
+  word-break: break-word;
+}
+
+/* ------------------------------------------------------------------ */
+/* Per-source browse page                                              */
+/* ------------------------------------------------------------------ */
+
+.back-icon-btn {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0.25rem 0.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.source-page-name::before {
+  display: none;
+}
+
+.source-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2rem;
+}
+
+.source-search-form {
+  max-width: none;
+  margin-bottom: 1rem;
+  /* Lets the Titles selector drop under the input on a narrow screen. */
+  flex-wrap: wrap;
+}
+
+.source-search-form .search-input {
+  flex: 1 1 12rem;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1.25rem 1.1rem;
+}
+
+.tile-card {
+  width: auto;
+}
+
+.tile-card .card-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
+
+/* ------------------------------------------------------------------ */
+/* Manga page -- Kotatsu-style icon top bar, info card, bottom bar,    */
+/* and the Save-manga modal                                            */
+/* ------------------------------------------------------------------ */
+
+body.has-bottom-bar {
+  padding-bottom: 5.5rem;
+}
+
+.manga-topbar {
+  gap: 0.25rem;
+}
+
+.manga-topbar-spacer {
+  flex: 1;
+}
+
+.manga-topbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--ink-panel-raised);
+  color: var(--accent-bright);
+}
+
+.menu-wrap {
+  position: relative;
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  min-width: 200px;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline-bright);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.menu-item:hover {
+  background: var(--accent-gradient-soft);
+  color: var(--accent-bright);
+}
+
+.manga-info-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.3rem 1.1rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(160deg, var(--ink-panel-raised), var(--ink-panel));
+  border: 1px solid var(--hairline-bright);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.manga-info-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+}
+
+.manga-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.manga-info-row:last-child {
+  border-bottom: none;
+}
+
+.manga-info-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+
+.manga-info-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.manga-info-value {
+  color: var(--text);
+  font-weight: 700;
+  text-align: right;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(12, 10, 19, 0.88);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-top: 1px solid var(--hairline);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.bottom-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--accent-gradient);
+  opacity: 0.55;
+}
+
+.bottom-bar-status {
+  flex: 1;
+  min-width: 0;
+}
+
+.bottom-bar-btn {
+  flex: 0 0 auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Modal (Save manga)                                                  */
+/* ------------------------------------------------------------------ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(6, 5, 10, 0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+@media (min-width: 700px) {
+  .modal-overlay {
+    align-items: center;
+  }
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline-bright);
+  border-radius: 16px 16px 0 0;
+  padding: 1.5rem 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.modal-panel::before {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent-gradient);
+}
+
+@media (min-width: 700px) {
+  .modal-panel {
+    border-radius: 16px;
+  }
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.modal-subtitle {
+  margin: -0.6rem 0 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.modal-radio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+}
+
+.modal-radio-row input[type="radio"] {
+  accent-color: var(--accent);
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+}
+
+.modal-radio-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-radio-main {
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.modal-radio-sub {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.modal-count-select {
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+  flex: 0 0 auto;
+}
+
+.modal-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: -0.3rem 0 0;
+}
+
+.modal-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 2.7rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-track {
+  position: absolute;
+  inset: 0;
+  background: var(--hairline);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.switch-track::before {
+  content: "";
+  position: absolute;
+  width: 1.15rem;
+  height: 1.15rem;
+  left: 0.17rem;
+  top: 0.17rem;
+  background: var(--text);
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.switch input:checked + .switch-track {
+  background: var(--accent-gradient);
+}
+
+.switch input:checked + .switch-track::before {
+  transform: translateX(1.2rem);
+  background: #17101c;
+}
+
+.modal-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+
+.modal-more-chevron {
+  transition: transform 0.15s;
+}
+
+.modal-more-btn[aria-expanded="true"] .modal-more-chevron {
+  transform: rotate(180deg);
+}
+
+.modal-more-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.2rem;
+}
+
+.modal-check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.modal-check-row input {
+  accent-color: var(--accent);
+}
+
+.modal-range-inputs {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.modal-field-label {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.modal-field-static-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+}
+
+.modal-field-static {
+  font-size: 0.82rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Narrow-phone responsiveness                                        */
+/*                                                                    */
+/* Most of the sizing above was written desktop-first with fixed rem  */
+/* paddings/gaps and no flex-shrink safety nets, so on a real phone   */
+/* viewport (~360-400px) several rows (.topbar, .manga-header,       */
+/* .chapter-row) were wider than the screen instead of adapting --    */
+/* the overflow-x:hidden added on html/body above stops the page      */
+/* from scrolling sideways, but these rules fix the actual layouts    */
+/* so nothing gets clipped or squeezed illegibly either.               */
+/* ------------------------------------------------------------------ */
+@media (max-width: 480px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 0.6rem 0.75rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .wordmark {
+    font-size: 0.92rem;
+    flex: 0 0 auto;
+  }
+
+  .topbar-nav {
+    gap: 0.65rem;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* The search form (input + Search button + Alt-titles toggle) is the
+     widest thing in the bar -- on a real phone it never fit alongside
+     the wordmark AND the nav links on one line, so those three ended up
+     overlapping instead of wrapping. Forcing it onto its own full-width
+     row below wordmark+nav (rather than trying to squeeze all three
+     together) is what actually fixes that, not just shrinking gaps. */
+  .search-form {
+    flex: 1 1 100%;
+    max-width: none;
+    order: 3;
+    flex-wrap: wrap;
+  }
+
+  /* The Titles selector drops onto its own row under the input + Search
+     button (and its note lines up with the narrower .rows padding below)
+     instead of squeezing the input down to nothing. */
+  .title-mode {
+    flex: 1 1 100%;
+  }
+
+  .title-mode-label {
+    flex: 1 1 auto;
+  }
+
+  .title-mode-select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .title-mode-note {
+    width: calc(100% - 1.8rem);
+    margin-top: 0.7rem;
+  }
+
+  .title-mode-note--inline {
+    width: auto;
+    margin-top: 0;
+  }
+
+  .rows {
+    padding: 1rem 0.9rem;
+    gap: 1.75rem;
+  }
+
+  .manga-page,
+  .source-page,
+  .downloads-page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Manga detail page: cover + title side-by-side stops fitting well
+     under ~480px, especially with a long title -- stack them instead
+     of squeezing the title column down to nothing. */
+  .manga-header {
+    gap: 1rem;
+  }
+
+  .manga-cover {
+    width: 120px;
+    height: 165px;
+  }
+
+  .manga-title {
+    font-size: 1.25rem;
+  }
+
+  /* Chapter rows: at full width, "#12  Chapter title  [Read][Download]"
+     no longer fits on one line without either truncating the title
+     illegibly or overflowing -- let the actions wrap to their own row
+     underneath instead. */
+  .chapter-row {
+    flex-wrap: wrap;
+    padding: 0.7rem 0.85rem;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .chapter-row-actions {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .card,
+  .card-cover {
+    width: 108px;
+  }
+
+  .skeleton-card {
+    width: 108px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Preloader -- brief branded splash shown while a page's CSS/JS/first  */
+/* paint settle in. Markup lives inline at the top of <body> on every   */
+/* page (so it paints instantly, before any JS runs -- a JS-inserted    */
+/* overlay would miss the exact flash it's meant to cover) and          */
+/* site.js removes it shortly after `load`, with a minimum-visible      */
+/* time so it never just flickers on a fast connection.                 */
+/* ------------------------------------------------------------------ */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.preloader-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* A small 3-bar "equalizer" instead of one thin pulsing sliver -- same
+   gradient shape language as .wordmark::before, but with enough size and
+   staggered motion to actually read as a loading animation rather than a
+   blinking dash. Each bar glows with the accent gradient's own color. */
+.preloader-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 3.2rem;
+}
+
+.preloader-mark span {
+  width: 0.5rem;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 16px rgba(92, 154, 255, 0.45);
+  animation: preloader-bounce 0.7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.preloader-mark span:nth-child(1) { animation-delay: -0.24s; }
+.preloader-mark span:nth-child(2) { animation-delay: -0.12s; }
+.preloader-mark span:nth-child(3) { animation-delay: 0s; }
+
+@keyframes preloader-bounce {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.6; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-mark span {
+    animation: none;
+    transform: scaleY(0.8);
+    opacity: 0.9;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll-to-top -- appears once the page has scrolled a bit, tucked   */
+/* in the corner out of the way of the bottom bar / modal on the       */
+/* manga page (see body.has-bottom-bar below).                         */
+/* ------------------------------------------------------------------ */
+
+.scroll-top-btn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 12;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--ink-panel-raised);
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease), border-color 0.15s ease;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+body.has-bottom-bar .scroll-top-btn {
+  bottom: 5.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-mark {
+    animation: none;
+  }
+  .preloader {
+    transition: opacity 0.01s linear;
+  }
+  .scroll-top-btn {
+    transition: opacity 0.01s linear;
+  }
+}
+
+/* Footer under the search rows: count of collapsed (empty/failed) sites and
+   the "search more sites" button. */
+.search-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 1rem 0 2rem;
+}
+
+.search-footer-note {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Site management: Explore edit mode, Removed sites, Rankings         */
+/* ------------------------------------------------------------------ */
+
+.btn--danger {
+  background: rgba(92, 154, 255, 0.14);
+  color: #ff8d98;
+  border-color: rgba(92, 154, 255, 0.55);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--accent);
+  color: #17101c;
+  transform: translateY(-1px);
+}
+
+/* Edit pill next to the "Sources" heading */
+.edit-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-bright);
+  background: var(--ink-panel);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.edit-pill:hover { border-color: var(--accent-bright); box-shadow: var(--shadow-glow); transform: translateY(-1px); }
+.edit-pill--active { background: var(--accent-gradient-soft); border-color: var(--accent); color: var(--accent-bright); }
+
+.edit-tools { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.1rem; }
+.edit-filter { font-family: inherit; flex: none; width: 100%; }
+
+/* Selectable tiles (edit mode) */
+.source-tile--selectable { position: relative; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.source-tile--selectable:hover .source-tile-logo { transform: none; }
+.source-tile--selectable .source-tile-logo { opacity: 0.8; transition: opacity 0.15s ease, outline-color 0.15s ease, transform 0.15s var(--ease); }
+.source-tile--selected .source-tile-logo { opacity: 1; outline: 3px solid var(--accent); outline-offset: 2px; transform: scale(0.94); }
+.source-tile-check {
+  position: absolute;
+  top: -6px;
+  left: calc(50% + 14px);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--ink-panel);
+  color: transparent;
+  border: 2px solid var(--hairline-bright);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.source-tile--selected .source-tile-check { background: var(--accent-gradient); color: #17101c; border-color: transparent; }
+
+/* Sticky bottom action bar (Explore edit mode + Removed sites) */
+body.is-editing { padding-bottom: 5.5rem; }
+.edit-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem 0.65rem 1.1rem;
+  max-width: calc(100vw - 1.5rem);
+  background: rgba(26, 22, 38, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--hairline-bright);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  animation: edit-bar-in 0.2s var(--ease);
+}
+.edit-bar[hidden] { display: none; }
+.edit-bar-count { font-size: 0.85rem; color: var(--text-dim); margin-right: 0.3rem; white-space: nowrap; }
+@keyframes edit-bar-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 5.5rem;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1.1rem;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline-bright);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  font-size: 0.88rem;
+  max-width: calc(100vw - 1.5rem);
+}
+.toast[hidden] { display: none; }
+.toast-action { background: none; border: 0; color: var(--accent-bright); font-weight: 700; cursor: pointer; font-size: 0.88rem; padding: 0; }
+
+/* Settings > Sources link rows */
+.settings-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+.settings-link:hover { border-color: var(--accent-bright); background: var(--ink-panel-hover); transform: translateX(2px); }
+.settings-link-icon { font-size: 1.25rem; width: 2rem; text-align: center; }
+.settings-link-text { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; min-width: 0; }
+.settings-link-text small { color: var(--text-dim); font-size: 0.78rem; }
+.settings-link-arrow { color: var(--text-dim); font-size: 1.5rem; line-height: 1; }
+
+/* Management pages */
+.manage-page { max-width: 820px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.manage-back { color: var(--text-dim); text-decoration: none; font-size: 0.88rem; align-self: flex-start; }
+.manage-back:hover { color: var(--accent-bright); }
+.manage-intro { max-width: 68ch; line-height: 1.55; }
+.manage-toolbar { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
+.manage-toolbar .settings-input { font-family: inherit; min-width: 180px; }
+.manage-summary { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; min-height: 2rem; }
+
+.chip-row { display: flex; gap: 0.4rem; }
+.chip {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--ink-panel);
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover { color: var(--text); border-color: var(--hairline-bright); }
+.chip--active { background: var(--accent-gradient-soft); color: var(--accent-bright); border-color: var(--accent); }
+
+.site-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.site-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.site-item:hover { border-color: var(--hairline-bright); }
+.site-item--pinned { border-color: var(--accent-dim); background: linear-gradient(90deg, rgba(92, 154, 255, 0.09), var(--ink-panel) 55%); }
+.site-item--selected { border-color: var(--accent); background: var(--accent-gradient-soft); }
+.site-item--flash { animation: site-flash 1.6s ease; }
+@keyframes site-flash { 0%, 40% { box-shadow: 0 0 0 2px var(--accent-bright), var(--shadow-glow); } }
+
+.rank-num { width: 2.4rem; text-align: right; font-weight: 800; font-size: 0.95rem; color: var(--text-dim); font-variant-numeric: tabular-nums; flex: none; }
+.site-item--pinned .rank-num { color: var(--accent-bright); }
+.site-check { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; cursor: pointer; }
+
+.site-item-logo {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #17101c;
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.site-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.site-item-name { font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-item-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.76rem; color: var(--text-dim); }
+
+.status-badge { padding: 0.08rem 0.5rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; border: 1px solid transparent; }
+.status-badge--ok { background: var(--info-dim); color: var(--info); }
+.status-badge--idle { background: var(--ink-panel-raised); color: var(--text-dim); border-color: var(--hairline); }
+.status-badge--warn { background: rgba(224, 160, 63, 0.16); color: #e0a03f; }
+.status-badge--bad { background: rgba(92, 154, 255, 0.16); color: #ff8d98; }
+.pin-pill { padding: 0.08rem 0.5rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; background: var(--accent-dim); color: #ffc2c9; }
+
+.rank-edit { display: flex; align-items: center; gap: 0.4rem; flex: none; }
+.rank-input {
+  width: 4.6rem;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0.42rem 0.5rem;
+  color: var(--text);
+  font-size: 0.88rem;
+  text-align: center;
+}
+.rank-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+
+.auto-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.6rem 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-bright);
+}
+.auto-divider::before, .auto-divider::after { content: ""; flex: 1; border-top: 1px dashed var(--accent-dim); }
+
+@media (max-width: 620px) {
+  .site-item { flex-wrap: wrap; }
+  .site-item-main { flex-basis: calc(100% - 7rem); }
+  .rank-edit { width: 100%; justify-content: flex-end; }
+  .rank-num { width: 2rem; }
+  .edit-bar { gap: 0.4rem; padding-left: 0.8rem; }
+  .manage-page { padding: 1.1rem 1rem 3rem; }
+}
+
+.auto-divider--dead { color: #ff8d98; margin-top: 1.1rem; }
+.auto-divider--dead::before, .auto-divider--dead::after { border-top-color: rgba(92, 154, 255, 0.45); }
+.site-item--dead { opacity: 0.8; }
+
+/* ------------------------------------------------------------------ */
+/* Home page shell: left sidebar (desktop) + centered search bar       */
+/* Below 900px the sidebar is hidden and the old top nav comes back.   */
+/* ------------------------------------------------------------------ */
+
+.sidebar { display: none; }
+.topbar-nav--mobile { margin-left: 0; }
+
+.topbar--home { gap: 1rem; flex-wrap: wrap; }
+.topbar--home .explore-search-form {
+  flex: 1 1 100%;
+  order: 3;
+  margin: 0;
+  max-width: none;
+}
+.topbar--home .topbar-nav--mobile { margin-left: auto; }
+
+@media (min-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 220px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.4rem 0.9rem;
+    background: rgba(12, 10, 19, 0.9);
+    backdrop-filter: blur(14px) saturate(160%);
+    border-right: 1px solid var(--hairline);
+  }
+  .sidebar-wordmark { padding: 0 0.6rem; font-size: 1.15rem; }
+  .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+  .sidebar-bottom { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--hairline); }
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius);
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .sidebar-link:hover { background: var(--ink-panel-hover); color: var(--text); }
+  .sidebar-link--active {
+    color: var(--text);
+    background: var(--accent-gradient-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .app-main { margin-left: 220px; }
+
+  .topbar--home { justify-content: center; flex-wrap: nowrap; }
+  .topbar--home .topbar-wordmark,
+  .topbar--home .topbar-nav--mobile { display: none; }
+  .topbar--home .explore-search-form {
+    flex: 0 1 780px;
+    order: 0;
+  }
+
+  /* Every other page: the shared sidebar (sidebar.js) pushes the page right. */
+  body.has-sidebar { padding-left: 220px; }
+  body.has-sidebar header.topbar > a.wordmark,
+  body.has-sidebar header.topbar > .topbar-nav { display: none; }
+  body.has-sidebar header.topbar--redundant { display: none; }
+  body.has-sidebar header.topbar .search-form { margin-left: auto; margin-right: auto; }
+  body.has-sidebar .bottom-bar { left: 220px; }
+  /* First-load cover leaves the sidebar showing. */
+  body.has-sidebar .preloader,
+  body[data-own-sidebar] .preloader { left: 220px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Phone layout (< 900px): icon-only tab bar at the bottom, compact    */
+/* top bar, and one set of spacing/touch rules shared by every page.   */
+/* ------------------------------------------------------------------ */
+
+.tabbar { display: none; }
+
+@media (max-width: 899px) {
+  :root { --tabbar-h: calc(3.6rem + env(safe-area-inset-bottom, 0px)); }
+
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 14;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.4rem 0.6rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(12, 10, 19, 0.94);
+    backdrop-filter: blur(14px) saturate(160%);
+    border-top: 1px solid var(--hairline);
+  }
+  .tabbar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 1px;
+    background: var(--accent-gradient);
+    opacity: 0.55;
+  }
+  .tabbar-link {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.8rem;
+    border-radius: 14px;
+    color: var(--text-dim);
+    transition: background 0.15s ease, color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tabbar-link svg { width: 24px; height: 24px; }
+  .tabbar-link:active { background: var(--ink-panel-hover); }
+  .tabbar-link--active {
+    color: var(--accent-bright);
+    background: var(--accent-gradient-soft);
+  }
+
+  /* Room for the tab bar under every page, and lift the other fixed bits. */
+  body.has-tabbar { padding-bottom: var(--tabbar-h); }
+  body.has-tabbar.has-bottom-bar { padding-bottom: calc(var(--tabbar-h) + 5rem); }
+  body.has-tabbar .bottom-bar { bottom: var(--tabbar-h); }
+  body.has-tabbar .edit-bar { bottom: calc(var(--tabbar-h) + 0.75rem); }
+  body.has-tabbar .toast { bottom: calc(var(--tabbar-h) + 4.5rem); }
+  body.has-tabbar .scroll-top-btn,
+  body.has-tabbar.has-bottom-bar .scroll-top-btn { bottom: calc(var(--tabbar-h) + 1rem); }
+  body.has-tabbar.has-bottom-bar .scroll-top-btn { bottom: calc(var(--tabbar-h) + 5rem); }
+
+  /* Top bar: just the wordmark / back button, the search box when the page
+     has one. The links moved to the tab bar. */
+  .topbar { padding: 0.7rem 1rem; gap: 0.75rem; }
+  .topbar .topbar-nav { display: none; }
+  .topbar--redundant .wordmark { font-size: 1.05rem; }
+
+  /* Page spacing and headings */
+  .explore-page,
+  .downloads-page,
+  .settings-page,
+  .manage-page,
+  .source-page { padding-left: 1rem; padding-right: 1rem; }
+  .downloads-heading,
+  .page-heading { font-size: 1.5rem; margin-bottom: 0.25rem; }
+
+  /* Cards: one rounded-panel look on every page */
+  .download-entry,
+  .site-item,
+  .settings-card,
+  .explore-section { border-radius: var(--radius-lg); }
+
+  /* Touch targets; 16px inputs so phones don't zoom in on focus */
+  input, select, textarea { font-size: 16px; }
+  .btn { min-height: 44px; }
+  .btn--sm { min-height: 38px; }
+  .search-input { min-height: 46px; }
+  .search-button { min-height: 46px; }
+  .chip { min-height: 36px; }
+
+  .source-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 1rem 0.5rem; }
+}
+
+
+/* Kotatsu-style "couldn't be reached" / "solve the captcha" tile (see renderNetProblem in app.js) */
+.net-problem { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; width: 100%; padding: 10px 14px; border: 1px dashed currentColor; border-radius: 10px; opacity: .85; font-size: .9rem; }
+.net-problem.net-captcha { border-color: #e0a23f; }
+.net-problem.net-blocked { border-color: #e0553f; }
+.net-actions { display: inline-flex; gap: 8px; }
+.net-btn { font: inherit; padding: 4px 12px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.net-btn:disabled { opacity: .5; cursor: default; }
+
+/* Empty Favorites / Downloads (see showEmptyState in sidebar.js) */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; gap: 0.7rem; text-align: center;
+  margin: 1rem 0; padding: 2.5rem 1.5rem; color: var(--muted, #98a0ae);
+  background: var(--accent-gradient-soft); border: 1px solid var(--hairline-bright); border-radius: var(--radius-lg);
+}
+.empty-state svg { width: 56px; height: 56px; color: var(--accent-bright); }
+.empty-state strong { font-size: 1.15rem; color: var(--text); }
+.empty-state .btn { margin-top: 0.6rem; text-decoration: none; }

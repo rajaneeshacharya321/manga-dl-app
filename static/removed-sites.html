@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Removed sites - manga_dl</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <script src="/sidebar.js"></script>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-mark"><span></span><span></span><span></span></div>
+  </div>
+  <header class="topbar">
+    <a class="wordmark" href="/">manga_dl</a>
+    <nav class="topbar-nav">
+      <a class="back-link" href="/search">Search</a>
+      <a class="back-link" href="/explore">Explore</a>
+      <a class="back-link" href="/downloads">Downloads</a>
+      <a class="back-link back-link--active" href="/settings">Settings</a>
+    </nav>
+  </header>
+
+  <main class="manage-page">
+    <a class="manage-back" href="/settings">&lsaquo; Settings</a>
+    <h1 class="page-heading">Removed sites</h1>
+    <p class="hint hint--tight manage-intro">
+      These sites are hidden: they're not searched and don't appear on Explore.
+      Restoring brings a site back to its normal spot. Your downloads and favourites
+      from these sites are never touched.
+    </p>
+
+    <div class="manage-toolbar">
+      <input id="removed-search" class="settings-input" type="search" placeholder="Search removed sites..." autocomplete="off" spellcheck="false" />
+      <button id="removed-select-all" class="btn btn--ghost btn--sm" type="button">Select all</button>
+    </div>
+    <p id="removed-summary" class="hint hint--tight"></p>
+
+    <ul id="removed-list" class="site-list"><li class="hint">Loading...</li></ul>
+    <p id="deleted-note" class="hint hint--tight" hidden></p>
+  </main>
+
+  <div id="removed-bar" class="edit-bar" hidden>
+    <span id="removed-bar-count" class="edit-bar-count">0 selected</span>
+    <button id="restore-btn" class="btn btn--primary btn--sm" type="button">Restore</button>
+    <button id="delete-btn" class="btn btn--danger btn--sm" type="button">Remove permanently</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/site-list.js"></script>
+  <script src="/removed-sites.js"></script>
+  <script src="/site.js"></script>
+</body>
+</html>

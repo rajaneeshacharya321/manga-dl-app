@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>manga_dl</title>
+  <meta name="description" content="Search manga and manhwa across every configured source at once, with smart title matching and alternate-title lookup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="manga_dl" />
+  <meta property="og:title" content="manga_dl" />
+  <meta property="og:description" content="Search manga and manhwa across every configured source at once, with smart title matching and alternate-title lookup." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/mobile.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <script src="/sidebar.js"></script>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-mark">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <header class="topbar">
+    <a class="wordmark" href="/">manga_dl</a>
+    <form id="search-form" class="search-form" autocomplete="off">
+      <input
+        id="search-input"
+        class="search-input"
+        type="text"
+        placeholder="Search a title across every site..."
+        required
+      />
+      <button class="search-button" type="submit">Search</button>
+      <div id="title-mode" class="title-mode"></div>
+    </form>
+    <nav class="topbar-nav">
+      <a class="back-link" href="/explore">Explore</a>
+      <a class="back-link" href="/downloads">Downloads</a>
+      <a class="back-link" href="/settings">Settings</a>
+    </nav>
+  </header>
+
+  <p id="title-mode-note" class="title-mode-note" role="status" hidden></p>
+
+  <main id="rows" class="rows">
+    <p class="hint">Type a title above and hit search. Each site loads in
+      order, top to bottom -- scroll down to reveal the next one.</p>
+  </main>
+
+  <div id="row-template" hidden>
+    <section class="site-row">
+      <div class="site-row-header">
+        <span class="site-dot"></span>
+        <h2 class="site-name"></h2>
+        <span class="site-status"></span>
+      </div>
+      <div class="site-track-wrap">
+        <div class="site-track"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="card-template" hidden>
+    <a class="card" target="_blank" rel="noopener">
+      <div class="card-cover">
+        <span class="card-cover-title"></span>
+      </div>
+      <div class="card-title"></div>
+    </a>
+  </div>
+
+  <script src="titles.js"></script>
+  <script src="app.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
